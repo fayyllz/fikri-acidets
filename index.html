@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FIKRI ACIDETS - Video Toolkit</title>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',system-ui,sans-serif}
+body{background:#020a14;color:#fff;overflow-x:hidden;min-height:100vh}
+.bgVideo{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:.55}
+#bgMain{display:none}
+.bgOverlay{position:fixed;inset:0;background:linear-gradient(180deg,rgba(2,10,20,.3),rgba(2,10,20,.75));z-index:-1}
+/* TOMBOL SUARA */
+#soundBtn{position:fixed;bottom:20px;right:20px;z-index:999;width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(0,0,0,.6);backdrop-filter:blur(10px);font-size:24px;cursor:pointer;color:#fff;display:grid;place-items:center}
+#soundBtn.on{background:#00c2ff;color:#00121f;border-color:#00c2ff}
+#loginPage{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.loginCard{background:rgba(8,22,38,.8);border:1px solid rgba(125,220,255,.35);border-radius:24px;padding:32px 26px;width:100%;max-width:400px;text-align:center;backdrop-filter:blur(16px)}
+.loginLogo{width:72px;height:72px;border:2px solid #4cc9ff;border-radius:20px;display:grid;place-items:center;font-size:38px;font-weight:900;color:#7ddcff;margin:0 auto 14px;background:rgba(76,201,255,.12)}
+.loginCard h1{font-size:26px;letter-spacing:2px}.loginCard h1 span{color:#4cc9ff}
+.loginCard p{color:#9db4c8;font-size:14px;line-height:1.6;margin:10px 0 22px}
+.gBtn{display:flex;justify-content:center;margin:10px 0}
+.divider{display:flex;align-items:center;gap:10px;color:#8aa5bd;font-size:11px;letter-spacing:2px;margin:18px 0}
+.divider:before,.divider:after{content:"";flex:1;height:1px;background:rgba(255,255,255,.15)}
+#userInfo{display:none;align-items:center;gap:10px;background:rgba(255,255,255,.08);padding:8px 12px;border-radius:99px;font-size:13px}
+#userInfo img{width:28px;height:28px;border-radius:50%}
+#appPage{display:none}
+header{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid rgba(255,255,255,.1);backdrop-filter:blur(10px)}
+.logo{display:flex;align-items:center;gap:12px}
+.logoIcon{width:48px;height:48px;border:1.5px solid #4cc9ff;border-radius:12px;display:grid;place-items:center;font-size:28px;font-weight:900;color:#7ddcff;background:rgba(76,201,255,.1)}
+.logo b{font-size:19px;letter-spacing:1px}.logo b span{color:#4cc9ff}
+.logo small{display:block;letter-spacing:4px;color:#8aa5bd;font-size:11px}
+.logoutBtn{background:transparent;border:1px solid rgba(255,255,255,.25);color:#fff;padding:8px 14px;border-radius:99px;cursor:pointer;margin-left:8px}
+main{max-width:720px;margin:0 auto;padding:28px 16px 60px;text-align:center}
+.pill{color:#7ddcff;letter-spacing:4px;font-size:12px}.pill i{width:10px;height:10px;background:#00ff88;border-radius:50%;display:inline-block;margin-right:8px}
+h1.big{font-size:42px;line-height:1.05;margin:18px 0 14px}h1.big span{color:#7ddcff}
+.desc{color:#9db4c8;line-height:1.6;font-size:15px}
+.card{background:rgba(8,22,38,.85);border:1px solid rgba(125,220,255,.25);border-radius:20px;padding:18px;margin-top:28px;text-align:left;backdrop-filter:blur(12px)}
+.cardHead{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.num{border:1px solid #4cc9ff;color:#4cc9ff;padding:6px 10px;border-radius:8px;font-size:13px}
+.cardHead h2{font-size:19px;flex:1;margin-left:10px}.small{font-size:11px;color:#8aa5bd}
+.drop{border:1.5px dashed rgba(125,220,255,.5);border-radius:16px;padding:28px 12px;text-align:center;cursor:pointer}
+.drop:hover{background:rgba(76,201,255,.12)}
+.drop .up{width:54px;height:54px;background:#1e3a4d;border-radius:12px;display:grid;place-items:center;font-size:24px;margin:0 auto 12px}
+.drop p{color:#8aa5bd;font-size:13px;margin-top:6px}.drop p a{color:#7ddcff}
+video#preview,canvas#canvasPreview{width:auto;max-width:100%;height:auto;max-height:380px;object-fit:contain;border-radius:12px;background:#000;display:none;margin-top:12px;margin-left:auto;margin-right:auto}
+label{display:block;font-size:11px;letter-spacing:2px;color:#8aa5bd;margin:16px 0 8px}
+select,input[type=number]{width:100%;padding:12px;border-radius:10px;background:#0a1a2c;border:1px solid rgba(255,255,255,.15);color:#fff;outline:none}
+select option{background:#0a1a2c}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.btn{width:100%;padding:15px;border:none;border-radius:14px;background:#00c2ff;color:#00121f;font-weight:800;font-size:15px;cursor:pointer;margin-top:18px}
+.btn:disabled{opacity:.4}.btn2{background:transparent;border:1px solid #4cc9ff;color:#7ddcff;padding:8px 14px;border-radius:10px;cursor:pointer}
+.sliderWrap{display:flex;align-items:center;gap:10px}
+.sliderWrap span{font-size:12px;color:#8aa5bd;min-width:30px}
+.sliderWrap span:last-child{color:#7ddcff;font-weight:700}
+input[type=range]{-webkit-appearance:none;appearance:none;flex:1;height:8px;border-radius:99px;background:linear-gradient(90deg,#00c2ff 100%,#0a1a2c 100%);outline:none;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid #00c2ff;box-shadow:0 0 10px rgba(0,194,255,.9);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid #00c2ff;cursor:pointer}
+.progress{height:8px;background:#0a1a2c;border-radius:99px;overflow:hidden;margin-top:14px;display:none}.progress i{display:block;height:100%;background:#00c2ff;width:0%}
+#status{font-size:13px;color:#9db4c8;margin-top:10px;min-height:18px}
+#downloadLink{display:none;margin-top:14px;text-align:center;background:#00ff88;color:#00210f;padding:13px;border-radius:12px;font-weight:800;text-decoration:none}
+@media(max-width:480px){h1.big{font-size:34px}.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<!-- VIDEO 1: LOGIN - MATA MERAH -->
+<video id="bgLogin" class="bgVideo" autoplay muted loop playsinline preload="auto"><source src="bg-login.mp4" type="video/mp4"></video>
+<!-- VIDEO 2: TOOLS - CEWEK BIRU -->
+<video id="bgMain" class="bgVideo" autoplay muted loop playsinline preload="auto"><source src="bg.mp4" type="video/mp4"></video>
+<div class="bgOverlay"></div>
+
+<!-- TOMBOL SUARA -->
+<button id="soundBtn" onclick="toggleSound()">🔇</button>
+
+<div id="loginPage">
+  <div class="loginCard">
+    <div class="loginLogo">F</div>
+    <h1>FIKRI <span>ACIDETS</span></h1>
+    <p style="letter-spacing:4px;color:#7ddcff;font-size:11px;margin-top:4px">VIDEO TOOLKIT • NEXT-GEN WORKSPACE</p>
+    <p>Login dulu co buat masuk ke tools-nya.<br>Video lu aman, diproses 100% di browser.</p>
+    <div class="gBtn">
+      <div id="g_id_onload" data-client_id="743927149902-j2mhrurb22pj7luqmqkhi42al3dp0e3l.apps.googleusercontent.com" data-callback="onGoogleLogin" data-auto_prompt="false"></div>
+      <div class="g_id_signin" data-type="standard" data-size="large" data-theme="filled_blue" data-text="sign_in_with" data-shape="pill" data-logo_alignment="left"></div>
+    </div>
+    <div class="divider">ATAU DEMO MODE</div>
+    <button onclick="demoLogin()" style="width:100%;padding:13px;border-radius:99px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;cursor:pointer;font-weight:700">Masuk Tanpa Google (Buat Tes)</button>
+    <p style="font-size:11px;color:#8aa5bd;margin-top:16px">© 2026 Fikri Acidets • Pencet 🔊 buat nyalain suara</p>
+  </div>
+</div>
+
+<div id="appPage">
+<header>
+  <div class="logo"><div class="logoIcon">F</div><div><b>FIKRI <span>ACIDETS</span></b><small>VIDEO TOOLKIT</small></div></div>
+  <div style="display:flex;align-items:center"><div id="userInfo"><img id="userPic" src=""><span id="userName">User</span></div><button class="logoutBtn" onclick="logout()">Logout</button></div>
+</header>
+<main>
+  <div class="pill"><i></i>NEXT-GEN VIDEO WORKSPACE</div>
+  <h1 class="big">Make your video<br><span>move beyond limits.</span></h1>
+  <p class="desc">Halo <b id="welcomeName" style="color:#7ddcff">bro</b>! Pilih video lu, atur setting, langsung proses di sini.</p>
+  <div class="card">
+    <div class="cardHead"><span class="num">01</span><h2>Input video</h2><span class="small">MP4 • MOV • WEBM • MKV</span></div>
+    <div class="drop" id="dropZone"><div class="up">↑</div><b>Drop your video here</b><p>atau <a href="#" id="pickLink">pilih file dari perangkat</a></p><p id="fileInfo" style="color:#7ddcff">Maksimum mengikuti memori HP / laptop lu.</p><input type="file" id="fileInput" accept="video/*" hidden></div>
+    <video id="preview" controls playsinline></video><canvas id="canvasPreview"></canvas>
+  </div>
+  <div class="card">
+    <div class="cardHead"><span class="num">02</span><h2>Processing settings</h2><button class="btn2">CUSTOMIZE</button></div>
+    <label>PROCESSING MODE</label><select id="mode"><option value="fps">FPS + Resolusi (Re-encode via Canvas)</option><option value="copy">Remux Cepat (Copy File, Tanpa Encode Ulang)</option><option value="trim">Trim / Potong Durasi</option></select>
+    <div class="row"><div><label>TARGET FPS</label><select id="fps"><option value="30">30 FPS</option><option value="60">60 FPS</option><option value="90">90 FPS</option><option value="120" selected>120 FPS</option></select></div><div><label>RESOLUSI OUTPUT</label><select id="res"><option value="original">Original</option><option value="720">720p HD</option><option value="1080" selected>1080p Full HD</option><option value="480">480p Hemat</option></select></div></div>
+    <div class="row"><div><label>MULAI DARI (DETIK)</label><input type="number" id="startTime" value="0" min="0"></div><div><label>SAMPAI (DETIK, 0 = HABIS)</label><input type="number" id="endTime" value="0" min="0"></div></div>
+    <label>KUALITAS: <span id="qVal">100%</span></label>
+    <div class="sliderWrap"><span>0</span><input type="range" id="quality" min="0" max="100" value="100"><span>100</span></div>
+    <div class="progress" id="progWrap"><i id="progBar"></i></div><div id="status">Belum ada video yang dipilih.</div>
+    <button class="btn" id="processBtn" disabled>🚀 PROSES VIDEO SEKARANG</button><a id="downloadLink" download="FIKRI-ACIDETS.mp4">⬇ DOWNLOAD HASILNYA</a>
+  </div>
+</main>
+</div>
+
+<script>
+const bgLogin=document.getElementById('bgLogin');
+const bgMain=document.getElementById('bgMain');
+const soundBtn=document.getElementById('soundBtn');
+let soundOn=false;
+function getActiveVideo(){ return document.getElementById('appPage').style.display==='block' ? bgMain : bgLogin; }
+function toggleSound(){
+  soundOn=!soundOn;
+  const v=getActiveVideo();
+  // Matikan yang ga aktif biar ga dobel suara
+  bgLogin.muted=true; bgMain.muted=true;
+  if(soundOn){
+    v.muted=false; v.volume=1; v.play().catch(()=>{});
+    soundBtn.innerText='🔊'; soundBtn.classList.add('on');
+  } else {
+    v.muted=true;
+    soundBtn.innerText='🔇'; soundBtn.classList.remove('on');
+  }
+}
+function liveLoop(v){ v.muted=true; v.play().catch(()=>{}); setInterval(()=>{ if(v.paused) v.play().catch(()=>{}); },500); v.addEventListener('timeupdate',()=>{ if(v.duration && v.duration-v.currentTime<0.25){ v.currentTime=0; v.play().catch(()=>{});} }); }
+liveLoop(bgLogin); liveLoop(bgMain);
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden){ bgLogin.play().catch(()=>{}); bgMain.play().catch(()=>{}); } });
+const q=document.getElementById('quality');
+function updateSlider(){ const p=q.value; document.getElementById('qVal').innerText=p+'%'; q.style.background=`linear-gradient(90deg,#00c2ff ${p}%,#0a1a2c ${p}%)`; }
+q.addEventListener('input',updateSlider); updateSlider();
+function parseJwt(token){try{return JSON.parse(atob(token.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')))}catch(e){return {}}}
+function onGoogleLogin(res){const data=parseJwt(res.credential);const name=data.name||data.email||"User";const pic=data.picture||"";localStorage.setItem('fikri_user', JSON.stringify({name,pic,email:data.email||""}));showApp(name,pic);}
+function showApp(name,pic){
+  document.getElementById('loginPage').style.display='none';
+  document.getElementById('appPage').style.display='block';
+  bgLogin.style.display='none'; bgLogin.pause(); bgLogin.muted=true;
+  bgMain.style.display='block'; bgMain.muted=!soundOn; if(soundOn){ bgMain.volume=1; } bgMain.play().catch(()=>{});
+  document.getElementById('welcomeName').innerText=name.split(' ')[0];document.getElementById('userName').innerText=name.split(' ')[0];if(pic){document.getElementById('userPic').src=pic;document.getElementById('userInfo').style.display='flex';}window.scrollTo(0,0);
+}
+function demoLogin(){showApp("Fikri","");}
+function logout(){localStorage.removeItem('fikri_user');location.reload();}
+window.onload=()=>{const saved=localStorage.getItem('fikri_user');if(saved){const u=JSON.parse(saved);showApp(u.name,u.pic);}};
+let videoFile=null, videoURL=null;
+const fileInput=document.getElementById('fileInput'), preview=document.getElementById('preview'), drop=document.getElementById('dropZone');
+document.getElementById('pickLink').onclick=e=>{e.preventDefault();fileInput.click()};
+drop.onclick=()=>fileInput.click();
+drop.ondragover=e=>{e.preventDefault();drop.style.background='rgba(76,201,255,.12)'};
+drop.ondragleave=()=>drop.style.background='';
+drop.ondrop=e=>{e.preventDefault();drop.style.background='';if(e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0])};
+fileInput.onchange=()=>{if(fileInput.files[0]) handleFile(fileInput.files[0])};
+function handleFile(f){videoFile=f;videoURL=URL.createObjectURL(f);preview.src=videoURL;preview.style.display='block';document.getElementById('fileInfo').innerText=f.name+' • '+(f.size/1024/1024).toFixed(1)+' MB';document.getElementById('status').innerText='✅ Video siap: '+f.name;document.getElementById('processBtn').disabled=false;preview.load();}
+document.getElementById('processBtn').onclick=async()=>{
+  const mode=document.getElementById('mode').value;
+  const status=document.getElementById('status'), progWrap=document.getElementById('progWrap'), progBar=document.getElementById('progBar');
+  const dl=document.getElementById('downloadLink'); dl.style.display='none';
+  if(mode==='copy'){status.innerText='⏳ Remux cepat...';progWrap.style.display='block';progBar.style.width='100%';await new Promise(r=>setTimeout(r,600));dl.href=videoURL;dl.download='FIKRI-ACIDETS-REMUX-'+videoFile.name;dl.style.display='block';status.innerText='✅ Berhasil! File di-copy tanpa encode ulang.';return;}
+  const targetFPS=parseInt(document.getElementById('fps').value);const res=document.getElementById('res').value;const start=parseFloat(document.getElementById('startTime').value)||0;let end=parseFloat(document.getElementById('endTime').value)||0;
+  const bitrate=Math.max(1,Math.round(parseInt(q.value)/100*15))*1000000;
+  const canvas=document.getElementById('canvasPreview');const ctx=canvas.getContext('2d');
+  const v=document.createElement('video');v.src=videoURL;v.muted=true;v.playsInline=true;
+  await new Promise(r=>v.onloadedmetadata=()=>r());
+  if(!end||end>v.duration) end=v.duration;
+  let w=v.videoWidth,h=v.videoHeight;
+  const isPortrait = v.videoHeight > v.videoWidth;
+  if(res==='720'){ if(isPortrait){ w=720; h=Math.round(v.videoHeight*720/v.videoWidth); } else { h=720; w=Math.round(v.videoWidth*720/v.videoHeight); } }
+  if(res==='1080'){ if(isPortrait){ w=1080; h=Math.round(v.videoHeight*1080/v.videoWidth); } else { h=1080; w=Math.round(v.videoWidth*1080/v.videoHeight); } }
+  if(res==='480'){ if(isPortrait){ w=480; h=Math.round(v.videoHeight*480/v.videoWidth); } else { h=480; w=Math.round(v.videoWidth*480/v.videoHeight); } }
+  canvas.width=w; canvas.height=h;
+  canvas.style.aspectRatio = w + ' / ' + h;
+  canvas.style.display='block'; preview.style.display='none';
+  v.currentTime=start;await new Promise(r=>v.onseeked=()=>r());
+  const stream=canvas.captureStream(targetFPS);const rec=new MediaRecorder(stream,{mimeType:'video/webm;codecs=vp9',videoBitsPerSecond:bitrate});
+  let chunks=[];rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+  const done=new Promise(r=>rec.onstop=()=>r());rec.start();
+  status.innerText='⏳ Lagi proses... '+targetFPS+' FPS';progWrap.style.display='block';
+  let last=performance.now(),acc=0;const frameDur=1000/targetFPS;v.play();
+  await new Promise(resolve=>{function loop(now){const dt=now-last;last=now;acc+=dt;if(acc>=frameDur){ctx.drawImage(v,0,0,w,h);acc=0;}const p=Math.min(100,((v.currentTime-start)/(end-start))*100);progBar.style.width=p+'%';if(v.currentTime>=end||v.ended){rec.stop();v.pause();resolve();return;}requestAnimationFrame(loop);}requestAnimationFrame(loop);});
+  await done;const blob=new Blob(chunks,{type:'video/webm'});const url=URL.createObjectURL(blob);
+  dl.href=url;dl.download='FIKRI-ACIDETS-'+targetFPS+'FPS.webm';dl.style.display='block';
+  status.innerText='✅ Selesai! '+targetFPS+' FPS • '+w+'x'+h+' • Klik DOWNLOAD.';
+};
+</script>
+</body>
+</html>
