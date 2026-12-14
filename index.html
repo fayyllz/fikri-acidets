@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>acidets - FINAL FIX NEON</title>
+<title>acidets</title>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <style>
 @property --angle{syntax:'<angle>';initial-value:0deg;inherits:false}
@@ -8,7 +8,6 @@
 #bgVideo{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
 body::after{content:"";position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:-1}
 .wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
-/* NEON FIX - yang muter cuma warna, kotak diem, ga ada garis keluar */
 .card{position:relative;width:100%;max-width:430px;border-radius:24px;padding:3px;background:conic-gradient(from var(--angle),#ff00ff,#00ffff,#ffff00,#00ff00,#ff00ff);animation:angleSpin 4s linear infinite}
 @keyframes angleSpin{to{--angle:360deg}}
 .inner{background:rgba(10,10,25,.82);backdrop-filter:blur(18px);border-radius:21px;padding:22px;text-align:center}
@@ -23,30 +22,38 @@ label{font-size:12px;opacity:.8;display:block;text-align:left;margin-top:12px}
 .fileBtn{display:flex;align-items:center;background:#5B8DEF;border-radius:12px;overflow:hidden;margin-top:10px;cursor:pointer}
 .fileBtn .kiri{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:13px;font-weight:700;font-size:18px}
 .fileBtn .kanan{padding:13px 16px;border-left:1px solid rgba(255,255,255,.4);font-size:18px}
+.menuGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.menuBtn{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);border-radius:16px;padding:16px 8px;cursor:pointer;text-align:center}
+.menuBtn b{display:block;font-size:14px;margin-top:6px}.menuBtn span{font-size:11px;opacity:.7}
+.backBtn{background:#333 !important}
 </style></head><body>
 <video id="bgVideo" autoplay loop playsinline src="bg.mp4"></video>
 <button id="soundBtn">🔊 Suara: OFF</button>
 
 <div class="wrap" id="loginPage"><div class="card"><div class="inner">
-<img class="logo" src="logo.png"><h2>Welcome to<br>acidets</h2><p>login to continue</p>
+<img class="logo" src="logo.png"><h2 style="letter-spacing:3px;font-weight:200">acidets</h2><p style="font-size:11px;letter-spacing:4px;opacity:.6;margin-top:-8px">TOOLS</p><p>login to continue</p>
 <input type="email" placeholder="Email"><input type="password" placeholder="Password">
-<button onclick="loginEmail()">LOGIN</button>
+<button onclick="showMenu()">LOGIN</button>
 <div id="g_id_onload" data-client_id="7439271499902-j2mhrurb22p.apps.googleusercontent.com" data-callback="onGoogle"></div>
 <div class="g_id_signin" data-type="standard" data-theme="filled_black" data-size="large"></div>
 </div></div></div>
 
+<div class="wrap hidden" id="menuPage"><div class="card"><div class="inner">
+<img class="logo" src="logo.png"><h2 style="letter-spacing:3px;font-weight:200">acidets</h2><p style="font-size:11px;letter-spacing:4px;opacity:.6;margin-top:-8px">PILIH TOOLS</p>
+<div class="menuGrid">
+<div class="menuBtn" onclick="openTool('kompres')">🗜️<b>COMPRESS</b><span>Kecilin Video</span></div>
+<div class="menuBtn" onclick="openTool('hd')">✨<b>HD VIDEO</b><span>1080p - 4K</span></div>
+<div class="menuBtn" onclick="openTool('hdfoto')">🖼️<b>HD FOTO</b><span>Potret - 4K</span></div>
+<div class="menuBtn" onclick="openTool('suara')">🔊<b>SUARA</b><span>100% - 0%</span></div>
+<div class="menuBtn" onclick="openTool('potong')">✂️<b>POTONG</b><span>10 Detik</span></div>
+<div class="menuBtn" onclick="openTool('fps')">🎞️<b>FPS</b><span>15 - 120 FPS</span></div>
+</div>
+<button onclick="location.reload()" class="backBtn">LOGOUT</button>
+</div></div></div>
+
 <div class="wrap hidden" id="toolPage"><div class="card"><div class="inner">
-<img class="logo" src="logo.png"><h2>acidets Tools PRO</h2>
-<label>Pilih Tools</label>
-<select id="toolSelect" onchange="updateSub()">
-<option value="kompres">COMPRESS VIDEO</option>
-<option value="hd">HD VIDEO</option>
-<option value="hdfoto">HD FOTO</option>
-<option value="suara">HILANGKAN / KECILIN SUARA</option>
-<option value="potong">POTONG VIDEO (10 Detik)</option>
-<option value="fps">NAIKIN FPS - 15/30/60/120</option>
-</select>
-<label id="subLabel">Pilih Kualitas Compress</label>
+<img class="logo" src="logo.png"><h2 id="toolTitle" style="letter-spacing:2px">COMPRESS</h2>
+<label id="subLabel">Pilih Kualitas</label>
 <select id="subSelect"></select>
 <label class="fileBtn" for="fileInput"><span class="kiri">📄+ Pilih File</span><span class="kanan">⌄</span></label>
 <input type="file" id="fileInput" accept="video/*,image/*" style="display:none">
@@ -55,27 +62,28 @@ label{font-size:12px;opacity:.8;display:block;text-align:left;margin-top:12px}
 <div class="box hidden" id="hasilBox"></div>
 <button onclick="proses()">PROSES BENERAN ⚡</button>
 <button id="dlBtn" class="hidden" onclick="downloadHasil()">DOWNLOAD HASIL ⬇️</button>
-<button onclick="location.reload()" style="background:#333">LOGOUT</button>
+<button onclick="backToMenu()" class="backBtn">← KEMBALI KE MENU</button>
 <canvas id="cv" style="display:none"></canvas>
 </div></div></div>
 
 <script>
-let file=null,hasilBlob=null,hasilNama='acidets-hasil.webm';
-function loginEmail(){loginPage.classList.add('hidden');toolPage.classList.remove('hidden');}
-function onGoogle(r){loginEmail();}
+let file=null,hasilBlob=null,hasilNama='acidets-hasil.webm',curTool='kompres';
+function showMenu(){loginPage.classList.add('hidden');menuPage.classList.remove('hidden');toolPage.classList.add('hidden');}
+function onGoogle(r){showMenu();}
+function backToMenu(){toolPage.classList.add('hidden');menuPage.classList.remove('hidden');}
 soundBtn.onclick=function(){var v=bgVideo;v.muted=!v.muted;v.play();this.innerText=v.muted?'🔊 Suara: OFF':'🔊 Suara: ON';};
 const SUB={
- kompres:[{t:'File Kecil (Mudah Dibagikan) - 799x475',w:799,h:475,br:600000},{t:'File Sedang (Lebih Baik) - 1211x720',w:1211,h:720,br:1500000},{t:'File Besar (Compress Secukupnya) - 2422x1440',w:2422,h:1440,br:4000000}],
+ kompres:[{t:'File Kecil - 799x475',w:799,h:475,br:600000},{t:'File Sedang - 1211x720',w:1211,h:720,br:1500000},{t:'File Besar - 2422x1440',w:2422,h:1440,br:4000000}],
  hd:[{t:'HD VIDEO - 1080p (1920x1080)',w:1920,h:1080,br:4000000},{t:'HD VIDEO - 1920p (2560x1440)',w:2560,h:1440,br:6000000},{t:'HD VIDEO - 2664p (2664x1500)',w:2664,h:1500,br:8000000},{t:'HD VIDEO - 4096p / 4K (4096x2160)',w:4096,h:2160,br:12000000}],
  hdfoto:[{t:'HD FOTO - Potret (1080x1350)',w:1080,h:1350},{t:'HD FOTO - HD (1920x1080)',w:1920,h:1080},{t:'HD FOTO - HD+ (2560x1440)',w:2560,h:1440},{t:'HD FOTO - 2K (2560x1440)',w:2560,h:1440},{t:'HD FOTO - 4K (3840x2160)',w:3840,h:2160}],
- suara:[{t:'Suara 100% (Asli)',vol:1},{t:'Suara 90%',vol:0.9},{t:'Suara 80%',vol:0.8},{t:'Suara 70%',vol:0.7},{t:'Suara 60%',vol:0.6},{t:'Suara 50%',vol:0.5},{t:'Suara 40%',vol:0.4},{t:'Suara 30%',vol:0.3},{t:'Suara 20%',vol:0.2},{t:'Suara 10%',vol:0.1},{t:'Suara 0% - MUTE TOTAL',vol:0}],
+ suara:[{t:'Suara 100% (Asli)',vol:1},{t:'Suara 90%',vol:0.9},{t:'Suara 80%',vol:0.8},{t:'Suara 70%',vol:0.7},{t:'Suara 60%',vol:0.6},{t:'Suara 50%',vol:0.5},{t:'Suara 40%',vol:0.4},{t:'Suara 30%',vol:0.3},{t:'Suara 20%',vol:0.2},{t:'Suara 10%',vol:0.1},{t:'Suara 0% - MUTE',vol:0}],
  potong:[{t:'Potong 10 Detik Pertama',w:1280,h:720,br:2500000}],
- fps:[{t:'FPS - 15 FPS',fps:15,br:1500000},{t:'FPS - 30 FPS',fps:30,br:2500000},{t:'FPS - 60 FPS (Halus)',fps:60,br:5000000},{t:'FPS - 120 FPS (Super Halus)',fps:120,br:8000000}]
+ fps:[{t:'FPS - 15 FPS',fps:15,br:1500000},{t:'FPS - 30 FPS',fps:30,br:2500000},{t:'FPS - 60 FPS',fps:60,br:5000000},{t:'FPS - 120 FPS',fps:120,br:8000000}]
 };
-function updateSub(){let tool=toolSelect.value;let arr=SUB[tool];subSelect.innerHTML='';arr.forEach(o=>{let op=document.createElement('option');op.text=o.t;op.value=JSON.stringify(o);subSelect.appendChild(op);});subLabel.innerText=tool==='kompres'?'Pilih Kualitas Compress':tool==='hd'?'Pilih Resolusi HD Video':tool==='hdfoto'?'Pilih Resolusi HD Foto':tool==='suara'?'Pilih Volume Suara':tool==='fps'?'Pilih FPS':'Pilih Potong';}
-updateSub();
+const TITLES={kompres:'COMPRESS',hd:'HD VIDEO',hdfoto:'HD FOTO',suara:'SUARA',potong:'POTONG VIDEO',fps:'NAIKIN FPS'};
+function openTool(tool){curTool=tool;menuPage.classList.add('hidden');toolPage.classList.remove('hidden');toolTitle.innerText=TITLES[tool];let arr=SUB[tool];subSelect.innerHTML='';arr.forEach(o=>{let op=document.createElement('option');op.text=o.t;op.value=JSON.stringify(o);subSelect.appendChild(op);});subLabel.innerText=tool==='kompres'?'Pilih Kualitas Compress':tool==='hd'?'Pilih Resolusi':tool==='hdfoto'?'Pilih Resolusi Foto':tool==='suara'?'Pilih Volume':tool==='fps'?'Pilih FPS':'Pilih Potong';}
 fileInput.onchange=function(e){file=e.target.files[0];if(!file)return;info.innerHTML='File: <b>'+file.name+'</b><br>Ukuran Asli: <b>'+(file.size/1048576).toFixed(2)+' MB</b>';hasilBox.classList.add('hidden');dlBtn.classList.add('hidden');if(file.type.startsWith('video/')){preview.src=URL.createObjectURL(file);preview.style.display='block';}else{preview.style.display='none';}};
-async function proses(){if(!file){alert('Pilih file dulu!');return;}let tool=toolSelect.value;let opt=JSON.parse(subSelect.value);info.innerHTML='⏳ Lagi proses <b>'+tool+'</b>... Jangan tutup tab!';if(tool==='hdfoto'){hdFoto(opt);return;}let v=document.createElement('video');v.src=URL.createObjectURL(file);v.muted=true;v.playsInline=true;await new Promise(r=>{v.onloadedmetadata=r;});await v.play().catch(()=>{});let targetW=opt.w||v.videoWidth;let targetH=opt.h||v.videoHeight;let cv=document.getElementById('cv');cv.width=targetW;cv.height=targetH;let ctx=cv.getContext('2d');let audioCtx=new (window.AudioContext||window.webkitAudioContext)();let src=audioCtx.createMediaElementSource(v);let gain=audioCtx.createGain();gain.gain.value=tool==='suara'?opt.vol:1;let dest=audioCtx.createMediaStreamDestination();src.connect(gain);gain.connect(dest);gain.connect(audioCtx.destination);let outFps=opt.fps||30;let stream=cv.captureStream(outFps);if(dest.stream.getAudioTracks().length)stream.addTrack(dest.stream.getAudioTracks()[0]);let rec=new MediaRecorder(stream,{mimeType:'video/webm;codecs=vp9,opus',videoBitsPerSecond:opt.br||2500000});let chunks=[];rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};rec.onstop=()=>{hasilBlob=new Blob(chunks,{type:'video/webm'});hasilNama='acidets-'+tool+'.webm';hasilBox.classList.remove('hidden');dlBtn.classList.remove('hidden');hasilBox.innerHTML='✅ BERHASIL!<br>Asli: '+(file.size/1048576).toFixed(2)+' MB → Hasil: <b>'+(hasilBlob.size/1048576).toFixed(2)+' MB</b><br>Resolusi: '+targetW+'x'+targetH+(opt.fps?' | FPS: '+opt.fps:'');info.innerHTML='Selesai!';preview.src=URL.createObjectURL(hasilBlob);preview.play();audioCtx.close();};let dur=tool==='potong'?10:v.duration;rec.start();v.currentTime=0;v.play();let draw=()=>{ctx.drawImage(v,0,0,targetW,targetH);if(!v.paused&&!v.ended&&v.currentTime<dur){requestAnimationFrame(draw);}else{v.pause();rec.stop();}};draw();setTimeout(()=>{if(rec.state!=='inactive')rec.stop();},(dur+1)*1000);}
+async function proses(){if(!file){alert('Pilih file dulu!');return;}let tool=curTool;let opt=JSON.parse(subSelect.value);info.innerHTML='⏳ Lagi proses... Jangan tutup tab!';if(tool==='hdfoto'){hdFoto(opt);return;}let v=document.createElement('video');v.src=URL.createObjectURL(file);v.muted=true;v.playsInline=true;await new Promise(r=>{v.onloadedmetadata=r;});await v.play().catch(()=>{});let targetW=opt.w||v.videoWidth;let targetH=opt.h||v.videoHeight;let cv=document.getElementById('cv');cv.width=targetW;cv.height=targetH;let ctx=cv.getContext('2d');let audioCtx=new (window.AudioContext||window.webkitAudioContext)();let src=audioCtx.createMediaElementSource(v);let gain=audioCtx.createGain();gain.gain.value=tool==='suara'?opt.vol:1;let dest=audioCtx.createMediaStreamDestination();src.connect(gain);gain.connect(dest);gain.connect(audioCtx.destination);let outFps=opt.fps||30;let stream=cv.captureStream(outFps);if(dest.stream.getAudioTracks().length)stream.addTrack(dest.stream.getAudioTracks()[0]);let rec=new MediaRecorder(stream,{mimeType:'video/webm;codecs=vp9,opus',videoBitsPerSecond:opt.br||2500000});let chunks=[];rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};rec.onstop=()=>{hasilBlob=new Blob(chunks,{type:'video/webm'});hasilNama='acidets-'+tool+'.webm';hasilBox.classList.remove('hidden');dlBtn.classList.remove('hidden');hasilBox.innerHTML='✅ BERHASIL!<br>Asli: '+(file.size/1048576).toFixed(2)+' MB → Hasil: <b>'+(hasilBlob.size/1048576).toFixed(2)+' MB</b><br>Resolusi: '+targetW+'x'+targetH+(opt.fps?' | FPS: '+opt.fps:'');info.innerHTML='Selesai!';preview.src=URL.createObjectURL(hasilBlob);preview.play();audioCtx.close();};let dur=tool==='potong'?10:v.duration;rec.start();v.currentTime=0;v.play();let draw=()=>{ctx.drawImage(v,0,0,targetW,targetH);if(!v.paused&&!v.ended&&v.currentTime<dur){requestAnimationFrame(draw);}else{v.pause();rec.stop();}};draw();setTimeout(()=>{if(rec.state!=='inactive')rec.stop();},(dur+1)*1000);}
 function hdFoto(opt){let img=new Image();img.onload=()=>{let cv=document.getElementById('cv');cv.width=opt.w;cv.height=opt.h;let ctx=cv.getContext('2d');ctx.filter='contrast(1.15) saturate(1.2) brightness(1.05)';ctx.drawImage(img,0,0,cv.width,cv.height);cv.toBlob(b=>{hasilBlob=b;hasilNama='acidets-hd-foto.jpg';hasilBox.classList.remove('hidden');dlBtn.classList.remove('hidden');hasilBox.innerHTML='✅ HD Foto Berhasil!<br>Asli: '+(file.size/1048576).toFixed(2)+' MB → Hasil: '+(b.size/1048576).toFixed(2)+' MB<br>Resolusi: '+opt.w+'x'+opt.h;},'image/jpeg',0.92);};img.src=URL.createObjectURL(file);}
 function downloadHasil(){if(!hasilBlob)return;let a=document.createElement('a');a.href=URL.createObjectURL(hasilBlob);a.download=hasilNama;a.click();}
 </script></body></html>
