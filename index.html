@@ -1,109 +1,79 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>acidets</title>
-<script src="https://accounts.google.com/gsi/client" async defer></script>
+<title>All Tools Acidets</title>
 <style>
-@property --angle{syntax:'<angle>';initial-value:0deg;inherits:false}
-*{box-sizing:border-box}body{margin:0;font-family:sans-serif;color:#fff}
-#bgVideo{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
-body::after{content:"";position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:-1}
-.wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
-.wrap.hidden{display:none !important}
-.card{position:relative;width:100%;max-width:430px;border-radius:24px;padding:3px;background:conic-gradient(from var(--angle),#ff00ff,#00ffff,#ffff00,#00ff00,#ff00ff);animation:angleSpin 4s linear infinite}
-@keyframes angleSpin{to{--angle:360deg}}
-.inner{background:rgba(10,10,25,.82);backdrop-filter:blur(18px);border-radius:21px;padding:22px;text-align:center}
-.logo{width:80px;height:80px;border-radius:20px;object-fit:cover}
-input,select,button{width:100%;padding:12px;border-radius:12px;border:none;margin-top:10px;font-size:15px}
-input,select{background:rgba(0,0,0,.45);color:#fff;border:1px solid rgba(255,255,255,.3)}
-button{background:linear-gradient(90deg,#a855f7,#22d3ee);color:#fff;font-weight:700;cursor:pointer}
-#soundBtn{position:fixed;top:10px;right:10px;width:auto;z-index:999;padding:8px 12px;border-radius:20px;background:#000000aa;border:1px solid #fff}
-video#preview{width:100%;border-radius:14px;margin-top:12px;display:none}
-.hidden{display:none !important}.box{background:rgba(0,0,0,.4);padding:10px;border-radius:12px;font-size:13px;margin-top:10px;text-align:left}
-label{font-size:12px;opacity:.8;display:block;text-align:left;margin-top:12px}
-.fileBtn{display:flex;align-items:center;background:#5B8DEF;border-radius:12px;overflow:hidden;margin-top:10px;cursor:pointer}
-.fileBtn .kiri{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:13px;font-weight:700;font-size:18px}
-.fileBtn .kanan{padding:13px 16px;border-left:1px solid rgba(255,255,255,.4);font-size:18px}
-.menuGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
-.menuBtn{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);border-radius:16px;padding:16px 8px;cursor:pointer;text-align:center}
-.menuBtn b{display:block;font-size:14px;margin-top:6px}.menuBtn span{font-size:11px;opacity:.7}
-.backBtn{background:#333 !important}
+*{box-sizing:border-box}body{margin:0;background:#050508;color:#fff;font-family:sans-serif;padding-bottom:90px}
+.top{position:sticky;top:0;z-index:50;background:rgba(5,5,8,.85);backdrop-filter:blur(12px);display:flex;justify-content:space-between;align-items:center;padding:10px 14px;font-size:12px}
+.pill{border:1px solid rgba(255,255,255,.2);padding:5px 10px;border-radius:20px;background:#1a1a22;text-align:center}
+.hero2{margin:12px;border-radius:22px;overflow:hidden;position:relative;height:230px;border:1px solid rgba(255,255,255,.18);background:#000}
+.hero2 video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero2::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,0) 35%,rgba(0,0,0,.15) 55%,rgba(0,0,0,.85) 100%)}
+.topLive{position:absolute;top:12px;left:12px;right:12px;z-index:3;display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:700;letter-spacing:1px}
+.topLive .kiri{display:flex;align-items:center;gap:6px;background:rgba(0,0,0,.45);backdrop-filter:blur(6px);padding:6px 10px;border-radius:20px;border:1px solid rgba(255,255,255,.15)}
+.topLive .dot{width:8px;height:8px;background:#22ff88;border-radius:50%;box-shadow:0 0 10px #22ff88;animation:blink 1.2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.topLive .kanan{background:rgba(0,0,0,.45);backdrop-filter:blur(6px);padding:6px 10px;border-radius:20px;border:1px solid rgba(255,255,255,.15);opacity:.9}
+.bottomTitle{position:absolute;left:14px;right:14px;bottom:14px;z-index:3;display:flex;align-items:center;gap:10px}
+.bottomTitle .nLogo{width:48px;height:48px;min-width:48px;border-radius:12px;background:transparent;border:none;display:flex;align-items:center;justify-content:center;overflow:hidden;filter:drop-shadow(0 0 8px rgba(34,211,238,.8))}
+.bottomTitle .nLogo img{width:100%;height:100%;object-fit:contain}
+.bottomTitle h1{margin:0;font-size:23px;line-height:1.1;text-shadow:0 2px 10px #000}
+.bottomTitle small{font-size:11px;opacity:.75;text-shadow:0 1px 6px #000}
+.chips{display:flex;gap:8px;margin:12px;overflow-x:auto}.chip{flex:1;min-width:105px;background:#12121c;border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:10px;font-size:11px}.chip small{opacity:.6;display:block}.chip b{font-size:12px}
+.spon{margin:12px;background:#0f0f16;border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:12px}.spon small{opacity:.5}.spon h3{margin:6px 0 2px;font-size:14px}.spon p{font-size:11px;opacity:.7;margin:0}.sponRow{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.tabs{display:flex;gap:8px;margin:12px;overflow-x:auto;padding-bottom:4px}.tab{white-space:nowrap;padding:9px 14px;border-radius:20px;background:#17171f;border:1px solid rgba(255,255,255,.12);font-size:12px;cursor:pointer}.tab.on{background:#fff;color:#000;font-weight:800}
+.secHead{display:flex;justify-content:space-between;margin:14px 12px 8px;font-size:13px;font-weight:800}.secHead span{opacity:.5;font-weight:400;font-size:11px}
+.search{margin:0 12px}.search input{width:100%;background:#14141d;border:1px solid rgba(255,255,255,.15);color:#fff;padding:12px;border-radius:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:10px 12px}
+.card{background:linear-gradient(160deg,#1b1b28,#0f0f16);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:12px;min-height:110px;cursor:pointer;position:relative;overflow:hidden}
+.card i{font-size:22px}.card b{font-size:11px;display:block;line-height:1.25;margin-top:8px}.card small{font-size:9px;opacity:.55;display:block;margin-top:3px}.card .tag{position:absolute;top:8px;right:8px;font-size:8px;background:rgba(255,255,255,.12);padding:3px 6px;border-radius:20px}.card .siap{position:absolute;bottom:8px;left:10px;font-size:8px;background:#1f7a3d;padding:3px 7px;border-radius:20px;font-weight:800}
+.card.vip{border-color:#a855f7}.card.vip .siap{background:#a855f7}
+.foot{text-align:center;margin-top:22px;opacity:.8}.foot img{width:28px;height:28px;border-radius:8px;vertical-align:middle;object-fit:contain}.soc{display:flex;gap:10px;justify-content:center;margin-top:10px}.soc span{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#1a1a22;border:1px solid rgba(255,255,255,.15)}
+.floatBtn{position:fixed;right:12px;bottom:78px;z-index:60;background:#222;border:1px solid rgba(255,255,255,.2);padding:8px 12px;border-radius:20px;font-size:12px;color:#fff}
+.floatAI{position:fixed;right:12px;bottom:18px;z-index:60;background:#2a2a35;border:1px solid rgba(255,255,255,.25);padding:10px 14px;border-radius:20px;display:flex;gap:8px;align-items:center;font-size:12px}
+.floatAI small{display:block;font-size:9px;opacity:.6}
+.wrap{min-height:100vh;padding:14px}.glass{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(14px);border-radius:22px;padding:18px;max-width:430px;margin:0 auto}
+input,select,button,textarea{width:100%;padding:12px;border-radius:12px;border:none;margin-top:10px;font-size:14px}input,select,textarea{background:rgba(0,0,0,.45);color:#fff;border:1px solid rgba(255,255,255,.3)}button{background:linear-gradient(90deg,#a855f7,#22d3ee);color:#fff;font-weight:800;cursor:pointer}.ghost{background:transparent!important;border:1px solid rgba(255,255,255,.35)!important}
+video#preview{width:100%;aspect-ratio:16/9;object-fit:contain;background:#000;border-radius:14px;margin-top:12px;display:none}
+.box{background:rgba(0,0,0,.35);padding:10px;border-radius:12px;font-size:12px;margin-top:10px;text-align:left}
+.hidden{display:none!important}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:100;display:flex;align-items:center;justify-content:center;padding:16px}.modalBox{width:100%;max-width:380px;background:#15151e;border:1px solid rgba(255,255,255,.15);border-radius:20px;padding:18px}
+.fileBtn{display:flex;background:#5B8DEF;border-radius:12px;overflow:hidden;margin-top:10px;cursor:pointer}.fileBtn span{flex:1;padding:13px;text-align:center;font-weight:800}
+#bgAll{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:.22}
 </style></head><body>
-<video id="bgVideo" autoplay loop playsinline src="bg.mp4"></video>
-<button id="soundBtn">🔊 Suara: OFF</button>
-
-<div class="wrap" id="loginPage"><div class="card"><div class="inner">
-<img class="logo" src="logo.png"><h2 style="letter-spacing:3px;font-weight:200">acidets</h2><p style="font-size:11px;letter-spacing:4px;opacity:.6;margin-top:-8px">TOOLS</p><p>login to continue</p>
-<input id="emailInput" type="email" placeholder="Email">
-<input id="passInput" type="password" placeholder="Password">
-<button onclick="doLogin()">LOGIN</button>
-<div id="g_id_onload" data-client_id="7439271499902-j2mhrurb22p.apps.googleusercontent.com" data-callback="onGoogle"></div>
-<div class="g_id_signin" data-type="standard" data-theme="filled_black" data-size="large"></div>
-<p id="loginError" style="color:#ff6b6b;font-size:13px;display:none;margin-top:8px">Isi Email + Password dulu co, atau login Google!</p>
-</div></div></div>
-
-<div class="wrap hidden" id="menuPage"><div class="card"><div class="inner">
-<img class="logo" src="logo.png"><h2 style="letter-spacing:3px;font-weight:200">acidets</h2><p style="font-size:11px;letter-spacing:4px;opacity:.6;margin-top:-8px">PILIH TOOLS</p>
-<p id="welcomeText" style="font-size:12px;opacity:.7"></p>
-<div class="menuGrid">
-<div class="menuBtn" onclick="openTool('kompres')">🗜️<b>COMPRESS</b><span>Kecilin Video</span></div>
-<div class="menuBtn" onclick="openTool('hd')">✨<b>HD VIDEO</b><span>1080p - 4K</span></div>
-<div class="menuBtn" onclick="openTool('hdfoto')">🖼️<b>HD FOTO</b><span>Potret - 4K</span></div>
-<div class="menuBtn" onclick="openTool('suara')">🔊<b>SUARA</b><span>100% - 0%</span></div>
-<div class="menuBtn" onclick="openTool('potong')">✂️<b>POTONG</b><span>10 Detik</span></div>
-<div class="menuBtn" onclick="openTool('fps')">🎞️<b>FPS</b><span>15 - 120 FPS</span></div>
-</div>
-<button onclick="location.reload()" class="backBtn">LOGOUT</button>
-</div></div></div>
-
-<div class="wrap hidden" id="toolPage"><div class="card"><div class="inner">
-<img class="logo" src="logo.png"><h2 id="toolTitle" style="letter-spacing:2px">COMPRESS</h2>
-<label id="subLabel">Pilih Kualitas</label>
-<select id="subSelect"></select>
-<label class="fileBtn" for="fileInput"><span class="kiri">📄+ Pilih File</span><span class="kanan">⌄</span></label>
-<input type="file" id="fileInput" accept="video/*,image/*" style="display:none">
-<video id="preview" controls playsinline></video>
-<div class="box" id="info">Belum ada file. Pilih file dulu co.</div>
-<div class="box hidden" id="hasilBox"></div>
-<button onclick="proses()">PROSES BENERAN ⚡</button>
-<button id="dlBtn" class="hidden" onclick="downloadHasil()">DOWNLOAD HASIL ⬇️</button>
-<button onclick="backToMenu()" class="backBtn">← KEMBALI KE MENU</button>
-<canvas id="cv" style="display:none"></canvas>
-</div></div></div>
-
+<video id="bgAll" autoplay loop muted playsinline src="bg2.mp4"></video>
+<div class="top"><span>Menu Informasi <small style="opacity:.5">• VIP • About • Report Bug</small></span><span class="pill">DISPLAY MODE<br><b>Standard</b></span></div>
+<div class="hero2"><video autoplay loop muted playsinline src="reactor.mp4"></video><div class="topLive"><div class="kiri"><span class="dot"></span> LIVE REACTOR</div><div class="kanan">ACIDETS SYSTEM • 86</div></div><div class="bottomTitle"><div class="nLogo"><img src="logo.png"></div><div><h1>All Tools Acidets</h1><small>Developer fayyllz</small></div></div></div>
+<div class="chips"><div class="chip"><small>SESSION MATRIX</small><b>🌐 Chrome</b><small>Browser • system identity</small></div><div class="chip"><small>NEGARA</small><b>🇮🇩 Indonesia</b><small>📶 Online</small></div><div class="chip"><small>DEVICE</small><b>📱 Android</b><small>🔋 85%</small></div></div>
+<div class="spon"><div style="display:flex;justify-content:space-between"><small>Sponsored</small><small>Advertisement</small></div><h3>Every Model One Gateway</h3><p>AzzyHub AI API Gateway - Cepat, murah, semua model AI dalam satu tempat.</p><div class="sponRow"><b>AzzyHub<br><small>AI API Gateway</small></b><span>Kunjungi ↗</span></div></div>
+<div class="tabs" id="tabs"></div>
+<div class="search"><input id="cari" placeholder="🔍 Cari tools... contoh: compress, qr, hd..." oninput="render()"></div>
+<div class="secHead"><span id="secTitle">📦 Semua Tools</span><span id="secCount">reactor catalog 0</span></div>
+<div class="grid" id="grid"></div>
+<div class="foot"><img src="logo.png"> <b style="color:#c084fc">All Tools Acidets</b> • Developer fayyllz<br><div class="soc"><span>💬</span><span>📸</span><span>🎵</span><span>💙</span></div><p style="font-size:10px;opacity:.5;margin-top:10px">© 2026 All Tools Acidets • Made by fayyllz</p></div>
+<button class="floatBtn" onclick="openLogin()">→ Login</button>
+<div class="floatAI" onclick="openTool('ai')"><span>✦</span><div><b>Acidets AI</b><small>Personal AI</small></div></div>
+<div id="detail" class="hidden"><div class="wrap"><div class="glass"><img src="logo.png" style="width:60px;height:60px;border-radius:14px;object-fit:contain"><h2 id="toolTitle" style="margin:8px 0 0">COMPRESS</h2><p id="toolDesc" style="font-size:12px;opacity:.7"></p><div id="toolBody"></div><button class="ghost" onclick="backHome()">← KEMBALI KE SEMUA TOOLS</button><canvas id="cv" style="display:none"></canvas></div></div></div>
+<div id="loginModal" class="hidden"><div class="modal"><div class="modalBox"><div style="display:flex;justify-content:space-between"><b>ACIDETS ACCOUNT</b><span style="cursor:pointer" onclick="closeLogin()">✕</span></div><h2 id="loginTitle" style="margin:8px 0 2px">Login untuk Tools</h2><p style="font-size:11px;opacity:.6;margin:0">Satu akun untuk semua Tools Acidets. Akun ngasal ga bisa masuk!</p><input id="lgNama" placeholder="Nama tampil (buat Daftar)" class="hidden"><input id="lgEmail" type="email" placeholder="Email"><input id="lgPass" type="password" placeholder="Password"><button onclick="doAuth()" id="authBtn">LOGIN</button><div style="display:flex;justify-content:space-between;font-size:12px;margin-top:10px"><span style="color:#a78bfa;cursor:pointer" onclick="toggleAuth()">Daftar akun</span><span style="opacity:.6">Lupa password?</span></div><p id="authErr" style="color:#ff6b6b;font-size:12px;display:none"></p></div></div></div>
 <script>
-let file=null,hasilBlob=null,hasilNama='acidets-hasil.webm',curTool='kompres',isLoggedIn=false;
-function showMenu(user){
-  isLoggedIn=true;
-  loginPage.classList.add('hidden');
-  menuPage.classList.remove('hidden');
-  toolPage.classList.add('hidden');
-  if(user) welcomeText.innerText='Halo, '+user+' 👋';
-}
-function doLogin(){
-  let em=document.getElementById('emailInput').value.trim();
-  let pw=document.getElementById('passInput').value.trim();
-  if(!em || !pw || !em.includes('@')){
-    document.getElementById('loginError').style.display='block';
-    return;
-  }
-  document.getElementById('loginError').style.display='none';
-  showMenu(em);
-}
-function onGoogle(r){ showMenu('Google User'); }
-function backToMenu(){ if(!isLoggedIn) return; toolPage.classList.add('hidden'); menuPage.classList.remove('hidden'); }
-soundBtn.onclick=function(){var v=bgVideo;v.muted=!v.muted;v.play();this.innerText=v.muted?'🔊 Suara: OFF':'🔊 Suara: ON';};
-const SUB={
- kompres:[{t:'File Kecil - 799x475',w:799,h:475,br:600000},{t:'File Sedang - 1211x720',w:1211,h:720,br:1500000},{t:'File Besar - 2422x1440',w:2422,h:1440,br:4000000}],
- hd:[{t:'HD VIDEO - 1080p (1920x1080)',w:1920,h:1080,br:4000000},{t:'HD VIDEO - 1920p (2560x1440)',w:2560,h:1440,br:6000000},{t:'HD VIDEO - 2664p (2664x1500)',w:2664,h:1500,br:8000000},{t:'HD VIDEO - 4096p / 4K (4096x2160)',w:4096,h:2160,br:12000000}],
- hdfoto:[{t:'HD FOTO - Potret (1080x1350)',w:1080,h:1350},{t:'HD FOTO - HD (1920x1080)',w:1920,h:1080},{t:'HD FOTO - HD+ (2560x1440)',w:2560,h:1440},{t:'HD FOTO - 2K (2560x1440)',w:2560,h:1440},{t:'HD FOTO - 4K (3840x2160)',w:3840,h:2160}],
- suara:[{t:'Suara 100% (Asli)',vol:1},{t:'Suara 90%',vol:0.9},{t:'Suara 80%',vol:0.8},{t:'Suara 70%',vol:0.7},{t:'Suara 60%',vol:0.6},{t:'Suara 50%',vol:0.5},{t:'Suara 40%',vol:0.4},{t:'Suara 30%',vol:0.3},{t:'Suara 20%',vol:0.2},{t:'Suara 10%',vol:0.1},{t:'Suara 0% - MUTE',vol:0}],
- potong:[{t:'Potong 10 Detik Pertama',w:1280,h:720,br:2500000}],
- fps:[{t:'FPS - 15 FPS',fps:15,br:1500000},{t:'FPS - 30 FPS',fps:30,br:2500000},{t:'FPS - 60 FPS',fps:60,br:5000000},{t:'FPS - 120 FPS',fps:120,br:8000000}]
-};
-const TITLES={kompres:'COMPRESS',hd:'HD VIDEO',hdfoto:'HD FOTO',suara:'SUARA',potong:'POTONG VIDEO',fps:'NAIKIN FPS'};
-function openTool(tool){ if(!isLoggedIn){alert('Login dulu co!');return;} curTool=tool;menuPage.classList.add('hidden');toolPage.classList.remove('hidden');toolTitle.innerText=TITLES[tool];let arr=SUB[tool];subSelect.innerHTML='';arr.forEach(o=>{let op=document.createElement('option');op.text=o.t;op.value=JSON.stringify(o);subSelect.appendChild(op);}); }
-fileInput.onchange=function(e){file=e.target.files[0];if(!file)return;info.innerHTML='File: <b>'+file.name+'</b><br>Ukuran Asli: <b>'+(file.size/1048576).toFixed(2)+' MB</b>';hasilBox.classList.add('hidden');dlBtn.classList.add('hidden');if(file.type.startsWith('video/')){preview.src=URL.createObjectURL(file);preview.style.display='block';}else{preview.style.display='none';}};
-async function proses(){if(!isLoggedIn){alert('Login dulu!');return;} if(!file){alert('Pilih file dulu!');return;}let tool=curTool;let opt=JSON.parse(subSelect.value);info.innerHTML='⏳ Lagi proses... Jangan tutup tab!';if(tool==='hdfoto'){hdFoto(opt);return;}let v=document.createElement('video');v.src=URL.createObjectURL(file);v.muted=true;v.playsInline=true;await new Promise(r=>{v.onloadedmetadata=r;});await v.play().catch(()=>{});let targetW=opt.w||v.videoWidth;let targetH=opt.h||v.videoHeight;let cv=document.getElementById('cv');cv.width=targetW;cv.height=targetH;let ctx=cv.getContext('2d');let audioCtx=new (window.AudioContext||window.webkitAudioContext)();let src=audioCtx.createMediaElementSource(v);let gain=audioCtx.createGain();gain.gain.value=tool==='suara'?opt.vol:1;let dest=audioCtx.createMediaStreamDestination();src.connect(gain);gain.connect(dest);gain.connect(audioCtx.destination);let outFps=opt.fps||30;let stream=cv.captureStream(outFps);if(dest.stream.getAudioTracks().length)stream.addTrack(dest.stream.getAudioTracks()[0]);let rec=new MediaRecorder(stream,{mimeType:'video/webm;codecs=vp9,opus',videoBitsPerSecond:opt.br||2500000});let chunks=[];rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};rec.onstop=()=>{hasilBlob=new Blob(chunks,{type:'video/webm'});hasilNama='acidets-'+tool+'.webm';hasilBox.classList.remove('hidden');dlBtn.classList.remove('hidden');hasilBox.innerHTML='✅ BERHASIL!<br>Asli: '+(file.size/1048576).toFixed(2)+' MB → Hasil: <b>'+(hasilBlob.size/1048576).toFixed(2)+' MB</b><br>Resolusi: '+targetW+'x'+targetH+(opt.fps?' | FPS: '+opt.fps:'');info.innerHTML='Selesai!';preview.src=URL.createObjectURL(hasilBlob);preview.play();audioCtx.close();};let dur=tool==='potong'?10:v.duration;rec.start();v.currentTime=0;v.play();let draw=()=>{ctx.drawImage(v,0,0,targetW,targetH);if(!v.paused&&!v.ended&&v.currentTime<dur){requestAnimationFrame(draw);}else{v.pause();rec.stop();}};draw();setTimeout(()=>{if(rec.state!=='inactive')rec.stop();},(dur+1)*1000);}
-function hdFoto(opt){let img=new Image();img.onload=()=>{let cv=document.getElementById('cv');cv.width=opt.w;cv.height=opt.h;let ctx=cv.getContext('2d');ctx.filter='contrast(1.15) saturate(1.2) brightness(1.05)';ctx.drawImage(img,0,0,cv.width,cv.height);cv.toBlob(b=>{hasilBlob=b;hasilNama='acidets-hd-foto.jpg';hasilBox.classList.remove('hidden');dlBtn.classList.remove('hidden');hasilBox.innerHTML='✅ HD Foto Berhasil!<br>Asli: '+(file.size/1048576).toFixed(2)+' MB → Hasil: '+(b.size/1048576).toFixed(2)+' MB<br>Resolusi: '+opt.w+'x'+opt.h;},'image/jpeg',0.92);};img.src=URL.createObjectURL(file);}
-function downloadHasil(){if(!isLoggedIn)return; if(!hasilBlob)return;let a=document.createElement('a');a.href=URL.createObjectURL(hasilBlob);a.download=hasilNama;a.click();}
+let isLogin=false,isDaftar=false,curTool=null,file=null,hasilBlob=null,hasilNama='acidets-hasil.webm';
+let saved=localStorage.getItem('acidets_user');if(saved)isLogin=true;
+const TOOLS=[{id:'kompres',t:'COMPRESS VIDEO',d:'Kecilin Video - Jaga Rasio',cat:'Tools',icon:'🗜️',tag:'FREE'},{id:'hd',t:'HD VIDEO',d:'1080p - 4K',cat:'Tools',icon:'✨',tag:'VIP'},{id:'hdfoto',t:'HD FOTO',d:'Potret - 4K',cat:'Tools',icon:'🖼️',tag:'FREE'},{id:'suara',t:'SUARA',d:'100% - 0% / Mute',cat:'Tools',icon:'🔊',tag:'FREE'},{id:'potong',t:'POTONG VIDEO',d:'10 Detik',cat:'Tools',icon:'✂️',tag:'FREE'},{id:'fps',t:'NAIKIN FPS',d:'15 - 120 FPS',cat:'Tools',icon:'🎞️',tag:'FREE'},{id:'qr',t:'QR Generator',d:'Teks / Link jadi QR',cat:'Vault',icon:'🔳',tag:'QR'},{id:'pass',t:'Password Generator',d:'Password kuat & acak',cat:'Vault',icon:'🔐',tag:'SECURE'},{id:'quote',t:'Quote Generator',d:'Quote TikTok / IG',cat:'Maker',icon:'💬',tag:'MAKER'},{id:'morse',t:'Morse Code',d:'Teks ke Morse',cat:'Tools',icon:'📡',tag:'FREE'},{id:'sertifikat',t:'Sertifikat Custom',d:'Bikin sertifikat',cat:'Maker',icon:'🏆',tag:'MAKER'},{id:'fakeovo',t:'Fake OVO',d:'Bukti transfer lucu',cat:'Maker',icon:'💳',tag:'SIMULASI'},{id:'downloader',t:'Social Downloader',d:'IG / TikTok / YT Link',cat:'Downloader',icon:'⬇️',tag:'DOWNLOADER'},{id:'bgremove',t:'Remove Background',d:'Hapus BG Foto',cat:'Tools',icon:'🪄',tag:'VIP'},{id:'ai',t:'Acidets AI',d:'Personal AI - Tanya apa aja',cat:'Visual',icon:'✦',tag:'AI'},{id:'textfx',t:'2D Text Animate',d:'Text FX / Animasi',cat:'Visual',icon:'🅰️',tag:'VISUAL'},{id:'logoanim',t:'Logo Animate',d:'Logo gerak',cat:'Maker',icon:'🌀',tag:'MAKER'},{id:'nokia',t:'Nokia Message',d:'Chat jadul Nokia',cat:'Maker',icon:'📱',tag:'RETRO'}];
+let cats=['All','Downloader','Maker','Tools','Visual','Vault','External'];let curCat='All';let tabsEl=document.getElementById('tabs');
+cats.forEach(c=>{let d=document.createElement('div');d.className='tab'+(c==='All'?' on':'');d.innerText=c==='All'?'⊞ All':c;d.onclick=()=>{curCat=c;document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));d.classList.add('on');render();};tabsEl.appendChild(d);});
+function render(){let q=(document.getElementById('cari').value||'').toLowerCase();let list=TOOLS.filter(t=>(curCat==='All'||t.cat===curCat)&&t.t.toLowerCase().includes(q));if(curCat==='External')list=TOOLS.filter(t=>['downloader','fakeovo','nokia'].includes(t.id));document.getElementById('secTitle').innerText=curCat==='All'?'📦 Semua Tools':'📦 '+curCat;document.getElementById('secCount').innerText='reactor catalog '+list.length;let g=document.getElementById('grid');g.innerHTML='';list.forEach(t=>{let d=document.createElement('div');d.className='card'+(t.tag==='VIP'?' vip':'');d.innerHTML='<span class="tag">'+t.tag+'</span><i>'+t.icon+'</i><b>'+t.t+'</b><small>'+t.d+'</small><span class="siap">SIAP</span>';d.onclick=()=>openTool(t.id);g.appendChild(d);});}
+render();
+function backHome(){document.getElementById('detail').classList.add('hidden');window.scrollTo(0,0);}
+function openTool(id){curTool=id;let t=TOOLS.find(x=>x.id===id)||{t:id,d:''};if(['kompres','hd','hdfoto','suara','potong','fps'].includes(id)&&!isLogin){openLogin();alert('Login dulu co! Daftar dulu kalo belum punya akun.');return;}document.getElementById('detail').classList.remove('hidden');document.getElementById('toolTitle').innerText=t.t;document.getElementById('toolDesc').innerText=t.d;let b=document.getElementById('toolBody');if(['kompres','hd','hdfoto','suara','potong','fps'].includes(id)){let opts={kompres:[['File Kecil - 799x475',799,475,600000],['File Sedang - 1211x720',1211,720,1500000],['File Besar - 2422x1440',2422,1440,4000000]],hd:[['HD 1080p',1920,1080,4000000],['HD 1440p',2560,1440,6000000],['4K',4096,2160,12000000]],hdfoto:[['Potret 1080x1350',1080,1350],['HD 1920x1080',1920,1080],['4K 3840x2160',3840,2160]],suara:[['100%',1],['50%',0.5],['0% MUTE',0]],potong:[['Potong 10 Detik',1280,720,2500000]],fps:[['15 FPS',null,null,1500000],['30 FPS',null,null,2500000],['60 FPS',null,null,5000000],['120 FPS',null,null,8000000]]}[id];let sel=opts.map((o,i)=>'<option value="'+i+'">'+o[0]+'</option>').join('');b.innerHTML='<label>Pilih Kualitas</label><select id="subSelect">'+sel+'</select><label class="fileBtn" for="fileInput"><span>📄+ Pilih File</span></label><input type="file" id="fileInput" accept="video/*,image/*" style="display:none"><video id="preview" controls playsinline></video><div class="box" id="info">Belum ada file. Pilih file dulu co.</div><div class="box hidden" id="hasilBox"></div><button onclick="proses(\''+id+'\')">PROSES SEKARANG ⚡</button><button id="dlBtn" class="hidden" onclick="downloadHasil()">DOWNLOAD HASIL ⬇️</button>';window._opts=opts;document.getElementById('fileInput').onchange=function(e){file=e.target.files[0];if(!file)return;document.getElementById('info').innerHTML='File: <b>'+file.name+'</b><br>Ukuran: '+(file.size/1048576).toFixed(2)+' MB';if(file.type.startsWith('video/')){let p=document.getElementById('preview');p.src=URL.createObjectURL(file);p.style.display='block';}};}else if(id==='qr'){b.innerHTML='<label>Teks / Link buat QR</label><input id="qrText" placeholder="https://... / teks apa aja"><button onclick="buatQR()">BUAT QR 🔳</button><div id="qrOut" style="text-align:center;margin-top:12px"></div><a id="qrDl" class="hidden" download="acidets-qr.png"><button>DOWNLOAD QR ⬇️</button></a>';}else if(id==='pass'){b.innerHTML='<label>Panjang Password</label><select id="passLen"><option>12</option><option>16</option><option>20</option></select><button onclick="buatPass()">GENERATE 🔐</button><div class="box" id="passOut">Belum di-generate</div>';}else if(id==='quote'){b.innerHTML='<button onclick="buatQuote()">GENERATE QUOTE 💬</button><div class="box" id="quoteOut" style="font-size:16px;text-align:center">Pencet tombol di atas</div>';}else if(id==='morse'){b.innerHTML='<textarea id="morseIn" rows="3" placeholder="Ketik teks..."></textarea><button onclick="buatMorse()">UBAH KE MORSE 📡</button><div class="box" id="morseOut">-</div>';}else if(id==='ai'){b.innerHTML='<p style="font-size:13px;opacity:.8">Halo, gua <b>Acidets AI</b> buatan fayyllz. Mau bikin caption, ide konten, atau nanya tools?</p><textarea id="aiIn" rows="3" placeholder="Tanya apa aja..."></textarea><button onclick="tanyaAI()">TANYA AI ✦</button><div class="box" id="aiOut">Siap jawab...</div>';}else if(id==='downloader'){b.innerHTML='<label>Tempel Link IG / TikTok / YT</label><input id="dlLink" placeholder="https://..."><button onclick="alert(\'Link tersimpan! Fitur download full lagi disiapin fayyllz.\')">CEK LINK ⬇️</button><div class="box">History Download: 0<br>Belum ada riwayat.</div>';}else{b.innerHTML='<div class="box">Tools <b>'+t.t+'</b> lagi disiapin sama <b>fayyllz</b> 🔥<br><br>Yang udah jalan 100%: COMPRESS, HD VIDEO, HD FOTO, SUARA, POTONG, FPS, QR, Password, Quote, Morse, Acidets AI.</div><button onclick="alert(\'Segera hadir! Ditunggu ya co 🔥\')">NOTIFIKASIIN GUA 🔔</button>';}window.scrollTo(0,0);}
+function buatQR(){let v=document.getElementById('qrText').value||'All Tools Acidets - fayyllz';let url='https://api.qrserver.com/v1/create-qr-code/?size=300x300&data='+encodeURIComponent(v);document.getElementById('qrOut').innerHTML='<img src="'+url+'" style="width:220px;border-radius:12px;background:#fff;padding:10px">';let a=document.getElementById('qrDl');a.href=url;a.classList.remove('hidden');}
+function buatPass(){let len=+document.getElementById('passLen').value;let c='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!@#$';let s='';for(let i=0;i<len;i++)s+=c[Math.floor(Math.random()*c.length)];document.getElementById('passOut').innerText=s;}
+function buatQuote(){let q=['Jangan takut mulai dari nol, semua suhu pernah jadi pemula. - fayyllz','Konsisten 1% tiap hari, setahun jadi 37x lebih baik.','Gagal itu bukan akhir, berhenti yang akhir.','Kerja keras + doa = hasil ga pernah bohong.'];document.getElementById('quoteOut').innerText=q[Math.floor(Math.random()*q.length)];}
+function buatMorse(){let m={'A':'.-','B':'-...','C':'-.-.','D':'-..','E':'.','F':'..-.','G':'--.','H':'....','I':'..','J':'.---','K':'-.-','L':'.-..','M':'--','N':'-.','O':'---','P':'.--.','Q':'--.-','R':'.-.','S':'...','T':'-','U':'..-','V':'...-','W':'.--','X':'-..-','Y':'-.--','Z':'--..',' ':'/'};let v=document.getElementById('morseIn').value.toUpperCase();document.getElementById('morseOut').innerText=v.split('').map(ch=>m[ch]||'').join(' ');}
+function tanyaAI(){let v=document.getElementById('aiIn').value;if(!v)return;document.getElementById('aiOut').innerHTML='Acidets AI: Oke, soal "<b>'+v+'</b>" - Coba pake tools di atas co! Kalo mau compress, pilih COMPRESS. Kalo mau HD, pilih HD VIDEO. Mau ide konten? Posting jam 19.00 - 21.00, hook 3 detik pertama harus nampol! 🔥';}
+function openLogin(){document.getElementById('loginModal').classList.remove('hidden');}
+function closeLogin(){document.getElementById('loginModal').classList.add('hidden');}
+function toggleAuth(){isDaftar=!isDaftar;document.getElementById('lgNama').classList.toggle('hidden',!isDaftar);document.getElementById('authBtn').innerText=isDaftar?'DAFTAR SEKARANG ✅':'LOGIN';document.getElementById('loginTitle').innerText=isDaftar?'Daftar Akun':'Login untuk Tools';}
+function doAuth(){let em=document.getElementById('lgEmail').value.trim().toLowerCase();let pw=document.getElementById('lgPass').value.trim();let nama=document.getElementById('lgNama').value.trim();let err=document.getElementById('authErr');if(!em.includes('@')||pw.length<6){err.innerText='Email harus bener + Password minimal 6 huruf!';err.style.display='block';return;}if(isDaftar){if(!nama){err.innerText='Isi Nama dulu!';err.style.display='block';return;}if(localStorage.getItem('acidets_pass_'+em)){err.innerText='Email udah terdaftar, LOGIN aja!';err.style.display='block';return;}localStorage.setItem('acidets_pass_'+em,pw);localStorage.setItem('acidets_nama_'+em,nama);}else{let sv=localStorage.getItem('acidets_pass_'+em);if(!sv){err.innerText='Akun belum terdaftar! Pencet Daftar akun dulu.';err.style.display='block';return;}if(sv!==pw){err.innerText='Password salah co!';err.style.display='block';return;}}localStorage.setItem('acidets_user',em);isLogin=true;closeLogin();alert('Selamat datang di All Tools Acidets! 🔥');backHome();}
+function drawKeep(ctx,v,W,H){let sc=Math.min(W/v.videoWidth,H/v.videoHeight);let dw=Math.round(v.videoWidth*sc),dh=Math.round(v.videoHeight*sc);ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);ctx.drawImage(v,Math.round((W-dw)/2),Math.round((H-dh)/2),dw,dh);}
+async function proses(id){if(!file){alert('Pilih file dulu!');return;}let idx=+document.getElementById('subSelect').value;let o=window._opts[idx];let info=document.getElementById('info');info.innerHTML='⏳ Lagi proses... Jangan tutup tab!';if(id==='hdfoto'){let img=new Image();img.onload=()=>{let cv=document.getElementById('cv');cv.width=o[1];cv.height=o[2];let ctx=cv.getContext('2d');ctx.filter='contrast(1.15) saturate(1.2)';ctx.fillStyle='#000';ctx.fillRect(0,0,cv.width,cv.height);let sc=Math.min(o[1]/img.width,o[2]/img.height);let dw=img.width*sc,dh=img.height*sc;ctx.drawImage(img,(o[1]-dw)/2,(o[2]-dh)/2,dw,dh);cv.toBlob(b=>{hasilBlob=b;hasilNama='acidets-hd-foto.jpg';document.getElementById('hasilBox').classList.remove('hidden');document.getElementById('dlBtn').classList.remove('hidden');document.getElementById('hasilBox').innerHTML='✅ HD Foto Berhasil! '+o[1]+'x'+o[2];},'image/jpeg',0.92);};img.src=URL.createObjectURL(file);return;}let v=document.createElement('video');v.src=URL.createObjectURL(file);v.muted=true;v.playsInline=true;await new Promise(r=>v.onloadedmetadata=r);await v.play().catch(()=>{});let W=o[1]||v.videoWidth,H=o[2]||v.videoHeight;if(id==='fps'||id==='suara'){W=v.videoWidth;H=v.videoHeight;}if(v.videoHeight>v.videoWidth&&(id==='kompres'||id==='hd')){let tmp=W;W=Math.min(W,H);H=Math.max(tmp,H);if(W>720){H=Math.round(H*720/W);W=720;}}let cv=document.getElementById('cv');cv.width=W;cv.height=H;let ctx=cv.getContext('2d');let aCtx=new (window.AudioContext||window.webkitAudioContext)();let src=aCtx.createMediaElementSource(v);let gain=aCtx.createGain();gain.gain.value=id==='suara'?o[1]:1;let dest=aCtx.createMediaStreamDestination();src.connect(gain);gain.connect(dest);gain.connect(aCtx.destination);let fps=id==='fps'?[15,30,60,120][idx]:30;let stream=cv.captureStream(fps);if(dest.stream.getAudioTracks().length)stream.addTrack(dest.stream.getAudioTracks()[0]);let rec=new MediaRecorder(stream,{mimeType:'video/webm;codecs=vp9,opus',videoBitsPerSecond:o[3]||2500000});let chunks=[];rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};rec.onstop=()=>{hasilBlob=new Blob(chunks,{type:'video/webm'});hasilNama='acidets-'+id+'.webm';document.getElementById('hasilBox').classList.remove('hidden');document.getElementById('dlBtn').classList.remove('hidden');document.getElementById('hasilBox').innerHTML='✅ BERHASIL! Asli '+(file.size/1048576).toFixed(2)+' MB → Hasil '+(hasilBlob.size/1048576).toFixed(2)+' MB<br>Resolusi: '+W+'x'+H+' | Rasio Dijaga ✅';info.innerHTML='Selesai!';let p=document.getElementById('preview');p.src=URL.createObjectURL(hasilBlob);p.play();aCtx.close();};let dur=id==='potong'?10:v.duration;rec.start();v.currentTime=0;v.play();let draw=()=>{drawKeep(ctx,v,W,H);if(!v.paused&&!v.ended&&v.currentTime<dur)requestAnimationFrame(draw);else{v.pause();rec.stop();}};draw();setTimeout(()=>{if(rec.state!=='inactive')rec.stop();},(dur+1)*1000);}
+function downloadHasil(){if(!hasilBlob)return;let a=document.createElement('a');a.href=URL.createObjectURL(hasilBlob);a.download=hasilNama;a.click();}
 </script></body></html>
