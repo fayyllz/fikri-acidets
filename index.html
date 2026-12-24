@@ -1,158 +1,281 @@
 <!DOCTYPE html>
-<html lang="id"><head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tools Acidets - by fayyilz</title>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tools Acidets</title>
+<link rel="icon" href="logo.png">
 <style>
-*{box-sizing:border-box;font-family:system-ui} body{background:#0a0a12;color:#fff;margin:0;padding:12px}
-header{text-align:center} .grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
-.card{background:#1a1a2e;border:1px solid #333;padding:12px;border-radius:14px;cursor:pointer;text-align:center}
-.card:hover{border-color:#00d5ff} .card b{display:block}
-.tool-page{display:none;background:#151525;padding:16px;border-radius:16px;margin-top:12px}
-input,textarea,select{width:100%;padding:12px;border-radius:10px;border:1px solid #444;background:#0a0a12;color:#fff;margin:8px 0}
-button{width:100%;padding:14px;border:none;border-radius:12px;background:linear-gradient(90deg,#a855f7,#00d5ff);color:#fff;font-weight:800;cursor:pointer;margin:6px 0}
-.btn-back{background:#333} .lagu-card{display:flex;gap:10px;align-items:center;background:#222;padding:10px;border-radius:12px;margin:8px 0}
-.lagu-card img{width:55px;border-radius:10px}
-@keyframes goyang{0%{transform:rotate(-3deg) scale(1)}50%{transform:rotate(3deg) scale(1.1)}100%{transform:rotate(-3deg) scale(1)}}
-@keyframes textPop{0%{transform:scale(.5);opacity:0}100%{transform:scale(1);opacity:1}}
-#outputText{font-size:42px;font-weight:900;text-align:center}
-#previewLogo{max-width:100%;border-radius:14px}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{color:#fff;padding-bottom:30px}
+/* VIDEO LIVE FULL BACKGROUND - BIAR KELIATAN TERUS */
+video#bgLive{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.bgGelap{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:-1}
+.top{display:flex;justify-content:space-between;padding:12px;font-size:11px;opacity:.9;align-items:center}
+.topLogo{width:28px;height:28px;border-radius:8px;object-fit:cover}
+.hero{margin:0 14px;border-radius:20px;overflow:hidden;position:relative;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(8px)}
+.hero video{width:100%;height:190px;object-fit:cover;opacity:.95}
+.hero .t{position:absolute;bottom:12px;left:14px;right:14px;display:flex;gap:12px;align-items:center}
+.heroLogo{width:68px;height:68px;border-radius:16px;object-fit:cover;box-shadow:0 0 20px rgba(6,182,212,.9);animation:floatLogo 2.5s ease-in-out infinite;flex-shrink:0}
+@keyframes floatLogo{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.hero h1{font-size:26px}.hero p{font-size:11px;opacity:.85}
+.live-dot{width:10px;height:10px;background:#ff0000;border-radius:50%;display:inline-block;animation:kedip 1s infinite}
+@keyframes kedip{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(255,0,0,.7)}50%{opacity:.2;box-shadow:0 0 0 6px rgba(255,0,0,0)}}
+.reactor{width:100%;height:4px;background:#222;border-radius:10px;overflow:hidden;margin-top:8px}
+.reactor div{height:100%;width:50%;background:linear-gradient(90deg,#ff2d55,#a855f7,#06b6d4);animation:jalan 2s linear infinite}
+@keyframes jalan{0%{transform:translateX(-100%)}100%{transform:translateX(300%)}}
+/* TOMBOL SUARA LIVE - NEMPEL DI HERO */
+.soundBtn{position:absolute;top:10px;right:10px;background:rgba(0,0,0,.7);border:1px solid #fff;color:#fff;padding:8px 12px;border-radius:20px;font-size:12px;font-weight:800;cursor:pointer;z-index:5}
+.soundFloat{position:fixed;bottom:80px;right:16px;background:rgba(0,0,0,.7);border:1px solid rgba(255,255,255,.4);color:#fff;padding:10px 14px;border-radius:30px;font-size:12px;font-weight:800;z-index:90;cursor:pointer;backdrop-filter:blur(10px)}
+.info{display:flex;gap:8px;margin:12px 14px}.info div{flex:1;background:rgba(22,22,31,.75);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:10px;font-size:10px;backdrop-filter:blur(10px)}.info b{display:block;font-size:11px}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:0 14px}.cats button{background:rgba(28,28,40,.75);border:1px solid rgba(255,255,255,.2);color:#fff;padding:8px 14px;border-radius:20px;white-space:nowrap;cursor:pointer;backdrop-filter:blur(10px)}.cats button.on{background:#ff2d55}
+.search{margin:12px 14px}.search input{width:100%;padding:13px;border-radius:14px;border:1px solid rgba(255,255,255,.25);background:rgba(22,22,31,.75);color:#fff;outline:none;backdrop-filter:blur(10px)}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;padding:0 14px}
+/* CARD TRANSPARAN - BIAR VIDEO KELIATAN */
+.tool{background:rgba(20,20,35,.55);border-radius:16px;padding:12px;min-height:115px;cursor:pointer;border:1px solid rgba(255,255,255,.25);position:relative;backdrop-filter:blur(6px)}
+.tool b{font-size:12px;display:block;line-height:1.3;text-shadow:0 1px 4px #000}.tool small{font-size:10px;opacity:.8;display:block;margin-top:4px;line-height:1.3;text-shadow:0 1px 3px #000}
+.tool .toolLogo{width:28px;height:28px;border-radius:6px;object-fit:cover}
+.badge{position:absolute;top:8px;right:8px;font-size:8px;background:#ff2d55;padding:3px 6px;border-radius:10px}
+.badge.free{background:rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.4)}
+.siap{position:absolute;bottom:8px;left:12px;font-size:9px;background:#2ecc71;color:#000;padding:3px 7px;border-radius:10px;font-weight:800}
+/* TOMBOL LANJUT 12 LAGI - KAYAK NEXORA */
+.loadMore{margin:16px 14px;background:rgba(30,30,45,.8);border:1px solid rgba(255,255,255,.25);color:#fff;padding:15px;border-radius:14px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-weight:800;font-size:14px;backdrop-filter:blur(10px)}
+.loadMore span:last-child{opacity:.7;font-size:12px}
+#panel{position:fixed;inset:0;background:#0a0a0f;z-index:99;display:none;overflow-y:auto;padding:16px}
+#panel .head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+input,textarea,select{width:100%;padding:12px;border-radius:12px;border:1px solid #333;background:#16161f;color:#fff;margin-bottom:8px;outline:none}
+button.btn{width:100%;background:linear-gradient(90deg,#a855f7,#06b6d4);border:none;color:#fff;padding:13px;border-radius:12px;font-weight:800;cursor:pointer;margin-bottom:8px}
+.card{background:#16161f;border-radius:14px;padding:13px;margin-bottom:10px;font-size:13px;line-height:1.6;white-space:pre-wrap}
+.song{display:flex;gap:10px;background:#16161f;padding:10px;border-radius:12px;margin-bottom:8px}.song img{width:55px;height:55px;border-radius:8px}.song audio{width:100%;height:28px}
+canvas{max-width:100%;border-radius:12px;background:#000}
+.float{position:fixed;bottom:18px;right:18px;background:#1c1c28;border:1px solid #444;padding:10px 14px;border-radius:30px;font-size:12px;z-index:90;cursor:pointer;display:flex;gap:6px;align-items:center}
+.float img{width:20px;height:20px;border-radius:5px}
+.big{font-size:42px;font-weight:900;text-align:center;padding:20px}
 </style>
-</head><body>
+</head>
+<body>
+<!-- VIDEO LIVE CEWE FULL BACKGROUND -->
+<video id="bgLive" src="bg.mp4" autoplay muted loop playsinline></video>
+<div class="bgGelap"></div>
 
-<header><h1>🔥 Tools Acidets</h1><p>Developer fayyilz</p>
-<input id="search" placeholder="Cari tools... contoh: compress, qr, hd" oninput="filterTools(this.value)">
-</header>
+<div class="top"><span style="display:flex;gap:8px;align-items:center"><img src="logo.png" class="topLogo" onerror="this.style.display='none'"> Menu Informasi - VIP - About - Report Bug</span><span id="jamTop">00:00:00</span></div>
 
-<div id="home" class="grid"></div>
+<div class="hero">
+<video id="bgVideo" src="bg.mp4" autoplay muted loop playsinline></video>
+<button class="soundBtn" id="soundBtn" onclick="toggleSuara()">🔊 NYALAIN SUARA</button>
+<div class="t"><img src="logo.png" class="heroLogo" onerror="this.style.display='none'"><div style="flex:1"><div style="font-size:10px"><span class="live-dot"></span> LIVE REACTOR &nbsp; ACIDETS SYSTEM • 86 &nbsp; | &nbsp; <span id="jam">00:00:00</span></div><h1>Tools Acidets</h1><p>Developer fayyllz</p><div class="reactor"><div></div></div></div></div>
+</div>
 
-<!-- ============ SEMUA TOOL ============ -->
-<div id="tool-compress" class="tool-page"><h2>COMPRESS VIDEO</h2><input type="file" id="fCompress" accept="video/*"><button onclick="prosesVideo('compress')">PROSES SEKARANG</button><p id="statusCompress"></p><button class="btn-back" onclick="backHome()">← KEMBALI</button></div>
+<div class="info"><div>SESSION MATRIX<b>Chrome</b>Browser • System identity</div><div>NEGARA<b>Indonesia</b>Online</div><div>DEVICE<b>Android</b>52%</div></div>
+<div class="cats" id="cats"></div>
+<div class="search"><input id="cari" placeholder="Cari tools... contoh: khodam, jodoh, zodiak" oninput="resetTampil()"></div>
+<div style="padding:0 14px 8px;font-size:12px;opacity:.9">Semua Tools <span style="float:right" id="catalogInfo">reactor catalog 54</span></div>
+<div class="grid" id="grid"></div>
 
-<div id="tool-hdvideo" class="tool-page"><h2>HD VIDEO 1080p-4K</h2><input type="file" id="fHd" accept="video/*"><button onclick="prosesVideo('hd')">PROSES SEKARANG</button><p id="statusHd"></p><button class="btn-back" onclick="backHome()">← KEMBALI</button></div>
+<!-- TOMBOL LANJUT KAYAK NEXORA -->
+<div class="loadMore" id="loadMoreBtn" onclick="tampilLagi()"><span>+ Tampilkan 12 tool lagi</span><span id="loadInfo">12/54</span></div>
 
-<div id="tool-hdfoto" class="tool-page"><h2>HD FOTO</h2><input type="file" accept="image/*"><button onclick="alert('Upload ke Remove BG / HD Foto API lu')">PROSES</button><button class="btn-back" onclick="backHome()">← KEMBALI</button></div>
+<div style="text-align:center;padding:18px;font-size:11px;opacity:.8"><img src="logo.png" style="width:48px;height:48px;border-radius:12px;object-fit:cover" onerror="this.style.display='none'"><br><br>Tools Acidets • Developer fayyllz<br>© 2026 Tools Acidets - Made by fayyllz</div>
 
-<div id="tool-suara" class="tool-page"><h2>SUARA 100% / 0% / Mute</h2><input type="file" accept="video/*"><select id="vol"><option value="1">100%</option><option value="0">0% / Mute</option><option value="1.5">150%</option></select><button onclick="prosesVideo('suara')">PROSES</button><button class="btn-back" onclick="backHome()">← KEMBALI</button></div>
+<div id="panel"><div class="head"><h2 id="pTitle">Tool</h2><button onclick="tutup()" style="background:#222;color:#fff;border:none;padding:8px 14px;border-radius:10px">✕ Tutup</button></div><div id="pBody"></div><button class="btn" style="background:#222" onclick="tutup()">← KEMBALI KE SEMUA TOOLS</button></div>
 
-<div id="tool-potong" class="tool-page"><h2>POTONG VIDEO 10 DETIK</h2><input type="file" accept="video/*"><button onclick="prosesVideo('potong')">PROSES</button><button class="btn-back" onclick="backHome()">← KEMBALI</button></div>
+<!-- TOMBOL SUARA VIDEO LIVE - SELALU NEMPEL -->
+<button class="soundFloat" id="soundFloat" onclick="toggleSuara()">🔊 Suara: OFF</button>
+<div class="float" onclick="buka('ai')"><img src="logo.png" onerror="this.style.display='none'"> 🤖 Acidets AI</div>
 
-<div id="tool-fps" class="tool-page"><h2>NAIKIN FPS 15-120</h2><input type="file" accept="video/*"><button onclick="prosesVideo('fps')">PROSES</button><button class="btn-back" onclick="backHome()">← KEMBALI</button></div>
-
-<div id="tool-qr" class="tool-page"><h2>QR GENERATOR</h2><input id="qrText" placeholder="Teks / Link"><button onclick="buatQR()">BUAT QR</button><div id="qrOut"></div><button class="btn-back" onclick="backHome()">← KEMBALI</button></div>
-
-<div id="tool-password" class="tool-page"><h2>PASSWORD GENERATOR</h2><button onclick="document.getElementById('pwOut').innerText = Math.random().toString(36).slice(2,12)+'!@#'+Math.floor(Math.random()*99)">GENERATE</button><h3 id="pwOut"></h3><button class="btn-back" onclick="backHome()">← KEMBALI</button></div>
-
-<div id="tool-quote" class="tool-page"><h2>QUOTE GENERATOR</h2><button onclick="document.getElementById('quoteOut').innerText = quotes[Math.floor(Math.random()*quotes.length)]">GENERATE QUOTE</button><p id="quoteOut"></p><button class="btn-back" onclick="backHome()">← KEMBALI</button></div>
-
-<div id="tool-morse" class="tool-page"><h2>MORSE CODE</h2><input id="morseIn" placeholder="Ketik teks"><button onclick="document.getElementById('morseOut').innerText = toMorse(document.getElementById('morseIn').value)">UBAH</button><p id="morseOut"></p><button class="btn-back" onclick="backHome()">← KEMBALI</button></div>
-
-<div id="tool-sertifikat" class="tool-page"><h2>SERTIFIKAT CUSTOM</h2><input id="namaSertif" placeholder="Nama lu"><button onclick="document.getElementById('sertifOut').innerHTML = '<h2>SERTIFIKAT</h2><p>Diberikan kepada '+document.getElementById('namaSertif').value+'</p>'">BUAT</button><div id="sertifOut"></div><button class="btn-back" onclick="backHome()">← KEMBALI</button></div>
-
-<div id="tool-downloader" class="tool-page"><h2>SOCIAL DOWNLOADER</h2><input placeholder="Paste link TikTok / 【entity-IG¦canonical_name=IG】"><button onclick="alert('Paste link, nanti redirect ke downloader API')">DOWNLOAD</button><button class="btn-back" onclick="backHome()">← KEMBALI</button></div>
-
-<div id="tool-removebg" class="tool-page"><h2>REMOVE BACKGROUND</h2><input type="file" accept="image/*"><button onclick="alert('Sambungin ke remove.bg API gratis')">HAPUS BG</button><button class="btn-back" onclick="backHome()">← KEMBALI</button></div>
-
-<div id="tool-textanimate" class="tool-page"><h2>2D TEXT ANIMATE</h2><input id="inputText" placeholder="Ketik teks..."><button onclick="buatTextAnimate()">ANIMASIKAN</button><div id="outputText">ACIDETS</div><button class="btn-back" onclick="backHome()">← KEMBALI</button></div>
-
-<div id="tool-logo" class="tool-page"><h2>LOGO ANIMATE</h2><input type="file" accept="image/*" onchange="logoAnimate(this.files[0])"><img id="previewLogo"><p>Logo lu bakal goyang otomatis</p><button class="btn-back" onclick="backHome()">← KEMBALI</button></div>
-
-<!-- NOKIA DIHAPUS, GANTI SPOTIFY -->
-<div id="tool-spotify" class="tool-page"><h2>🎵 CARI LAGU 【entity-SPOTIFY¦canonical_name=Spotify】</h2><input id="inputLagu" placeholder="Cari lagu... contoh: 【entity-Bernadya¦canonical_name=Bernadya】"><button onclick="cariLagu(document.getElementById('inputLagu').value)">CARI LAGU</button><div id="hasilLagu"></div><button class="btn-back" onclick="backHome()">← KEMBALI</button></div>
-
-<div id="tool-ai" class="tool-page"><h2>🤖 Acidets AI - Personal AI</h2><p>Halo, gua Acidets AI buatan fayyilz. Mau bikin caption, ide konten, atau nanya tools?</p><textarea id="inputAI" placeholder="Tanya apa aja..."></textarea><button onclick="tanyaAI()">TANYA AI ✨</button><div id="outputAI" style="background:#000;padding:12px;border-radius:12px;margin-top:10px;white-space:pre-wrap">Siap jawab...</div><button class="btn-back" onclick="backHome()">← KEMBALI</button></div>
-
-<script src="https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.10/dist/umd/ffmpeg.min.js"></script>
 <script>
-const tools = [
- {id:'compress',judul:'COMPRESS VIDEO',desc:'Kecilin Video'}, {id:'hdvideo',judul:'HD VIDEO',desc:'1080p - 4K'},
- {id:'hdfoto',judul:'HD FOTO',desc:'1:1 / 9:16 / Custom'}, {id:'suara',judul:'SUARA',desc:'100% / 0% / Mute'},
- {id:'potong',judul:'POTONG VIDEO',desc:'10 Detik'}, {id:'fps',judul:'NAIKIN FPS',desc:'15-120 FPS'},
- {id:'qr',judul:'QR Generator',desc:'Teks / Link jadi QR'}, {id:'password',judul:'Password Generator',desc:'Password kuat'},
- {id:'quote',judul:'Quote Generator',desc:'Quote TikTok / 【entity-IG¦canonical_name=IG】'}, {id:'morse',judul:'Morse Code',desc:'Teks ke Morse'},
- {id:'sertifikat',judul:'Sertifikat Custom',desc:'Bikin sertifikat'}, {id:'downloader',judul:'Social Downloader',desc:'TikTok / 【entity-IG¦canonical_name=IG】'},
- {id:'removebg',judul:'Remove Background',desc:'Hapus BG Foto'}, {id:'textanimate',judul:'2D Text Animate',desc:'Text FX / Animasi'},
- {id:'logo',judul:'Logo Animate',desc:'Logo gerak'}, {id:'spotify',judul:'🎵 Cari Lagu Spotify',desc:'Cari lagu + preview'},
- {id:'ai',judul:'Acidets AI',desc:'Personal AI - Tanya apa aja'},
+let suaraNyala=false;
+function toggleSuara(){
+  const v1=document.getElementById('bgVideo'); const v2=document.getElementById('bgLive');
+  const b1=document.getElementById('soundBtn'); const b2=document.getElementById('soundFloat');
+  suaraNyala=!suaraNyala;
+  v1.muted=!suaraNyala; v2.muted=!suaraNyala;
+  if(suaraNyala){v1.play(); v2.play(); b1.textContent='🔇 MATIIN SUARA'; b1.style.background='#ff2d55'; b2.textContent='🔊 Suara: ON'; b2.style.background='#ff2d55';}
+  else{b1.textContent='🔊 NYALAIN SUARA'; b1.style.background='rgba(0,0,0,.7)'; b2.textContent='🔊 Suara: OFF'; b2.style.background='rgba(0,0,0,.7)';}
+}
+function updateJam(){const d=new Date();const t=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+':'+String(d.getSeconds()).padStart(2,'0');document.getElementById('jam').textContent=t;document.getElementById('jamTop').textContent=t}
+setInterval(updateJam,1000);updateJam();
+
+const TOOLS=[
+{id:'compress',n:'COMPRESS VIDEO',d:'Kecilin Video',c:'Tools',tag:'FREE',e:'🗜️'},
+{id:'hdvideo',n:'HD VIDEO',d:'1080p - 4K',c:'Tools',tag:'VIP',e:'🎬'},
+{id:'hdfoto',n:'HD FOTO',d:'HD-in Foto 2x',c:'Visual',tag:'FREE',e:'🖼️'},
+{id:'suara',n:'SUARA',d:'100% - 0% / Mute',c:'Tools',tag:'FREE',e:'🔊'},
+{id:'potong',n:'POTONG VIDEO',d:'10 Detik',c:'Tools',tag:'FREE',e:'✂️'},
+{id:'fps',n:'NAIKIN FPS',d:'15 - 120 FPS',c:'Tools',tag:'FREE',e:'⚡'},
+{id:'qr',n:'QR Generator',d:'Teks / Link jadi QR',c:'Tools',tag:'FREE',e:'🔲'},
+{id:'pass',n:'Password Generator',d:'Password kuat & acak',c:'Tools',tag:'FREE',e:'🔑'},
+{id:'quote',n:'Quote Generator',d:'Quote TikTok / IG',c:'Maker',tag:'FREE',e:'🔥'},
+{id:'morse',n:'Morse Code',d:'Teks ke Morse',c:'Tools',tag:'FREE',e:'📡'},
+{id:'sertifikat',n:'Sertifikat Custom',d:'Bikin sertifikat',c:'Maker',tag:'FREE',e:'🏆'},
+{id:'ovo',n:'Saldo Simulator',d:'Simulasi - Ada Watermark',c:'Simulasi',tag:'FREE',e:'💰'},
+{id:'downloader',n:'Social Downloader',d:'TikTok Tanpa Watermark',c:'Downloader',tag:'FREE',e:'⬇️'},
+{id:'removebg',n:'Remove Background',d:'Hapus BG Foto',c:'Visual',tag:'VIP',e:'✨'},
+{id:'ai',n:'Acidets AI',d:'Personal AI - Tanya apa aja',c:'AI',tag:'AI',e:'🤖'},
+{id:'text2d',n:'2D Text Animate',d:'Text FX / Animasi',c:'Visual',tag:'FREE',e:'💥'},
+{id:'logo',n:'Logo Animate',d:'Logo lu udah nempel',c:'Maker',tag:'FREE',e:'🌀'},
+{id:' 【entity-spotify¦canonical_name=spotify】',n:' 【entity-Spotify¦canonical_name=spotify】 Cari Lagu',d:'Cari lagu + Preview',c:'Music',tag:'FREE',e:'🎵'},
+{id:'caption',n:'Caption Generator',d:'Caption IG / TikTok AI',c:'AI',tag:'FREE',e:'✍️'},
+{id:'ide',n:'Ide Konten',d:'Ide TikTok viral AI',c:'AI',tag:'FREE',e:'💡'},
+{id:'bio',n:'Bio IG Keren',d:'Bio aesthetic AI',c:'AI',tag:'FREE',e:'🆔'},
+{id:'nick',n:'Nick Game',d:'Nickname FF / ML',c:'AI',tag:'FREE',e:'🎮'},
+{id:'gombal',n:'Gombalan',d:'Gombal buat crush',c:'AI',tag:'FREE',e:'💌'},
+{id:'kalkulator',n:'Kalkulator',d:'Hitung cepet',c:'Tools',tag:'FREE',e:'🔢'},
+{id:'umur',n:'Hitung Umur',d:'Umur lu berapa hari?',c:'Tools',tag:'FREE',e:'🎂'},
+{id:'bmi',n:'Hitung BMI',d:'Berat badan ideal?',c:'Tools',tag:'FREE',e:'⚖️'},
+{id:'kata',n:'Hitung Kata',d:'Hitung kata & huruf',c:'Tools',tag:'FREE',e:'🔤'},
+{id:'balik',n:'Balik Teks',d:'Teks dibalik',c:'Tools',tag:'FREE',e:'🔄'},
+{id:'huruf',n:'Besar-Kecil Huruf',d:'UPPER / lower',c:'Tools',tag:'FREE',e:'🔡'},
+{id:'dadu',n:'Dadu',d:'Kocok dadu 1-6',c:'Game',tag:'FREE',e:'🎲'},
+{id:'koin',n:'Koin',d:'Kepala / Ekor',c:'Game',tag:'FREE',e:'🪙'},
+{id:'warna',n:'Warna Random',d:'Cari warna hoki',c:'Tools',tag:'FREE',e:'🎨'},
+{id:'stopwatch',n:'Stopwatch',d:'Hitung waktu',c:'Tools',tag:'FREE',e:'⏱️'},
+{id:'catatan',n:'Catatan',d:'Nyatet, kesimpen di HP',c:'Tools',tag:'FREE',e:'📝'},
+{id:'angka',n:'Random Angka',d:'Acak angka 1-100',c:'Game',tag:'FREE',e:'💪'},
+{id:'jamdunia',n:'Jam Dunia',d:'Jam Tokyo, London, dll',c:'Tools',tag:'FREE',e:'🌍'},
+{id:'khodam',n:'Cek Khodam',d:'Khodam lu apa? Buat fun',c:'Fun',tag:'FREE',e:'👻'},
+{id:'tebak',n:'Tebak-tebakan',d:'Tebak lucu + jawaban',c:'Fun',tag:'FREE',e:'🤔'},
+{id:'tod',n:'Truth or Dare',d:'Jujur atau Tantangan',c:'Fun',tag:'FREE',e:'😈'},
+{id:'jokes',n:'Jokes Receh',d:'Jokes bapak-bapak',c:'Fun',tag:'FREE',e:'😂'},
+{id:'pantun',n:'Pantun',d:'Pantun gombal & lucu',c:'Fun',tag:'FREE',e:'🎤'},
+{id:'zodiak',n:'Zodiak',d:'Cek zodiak dari tanggal lahir',c:'Fun',tag:'FREE',e:'♈'},
+{id:'jodoh',n:'Cek Jodoh',d:'Cocok ga lu sama dia? Fun',c:'Fun',tag:'FREE',e:'💘'},
+{id:'bayi',n:'Nama Bayi',d:'Nama bayi aesthetic AI',c:'AI',tag:'FREE',e:'👶'},
+{id:'makanan',n:'Random Makanan',d:'Bingung makan apa?',c:'Fun',tag:'FREE',e:'🍜'},
+{id:'film',n:'Random Film',d:'Bingung nonton apa?',c:'Fun',tag:'FREE',e:'🎬'},
+{id:'suhu',n:'Konversi Suhu',d:'Celcius - Fahrenheit',c:'Tools',tag:'FREE',e:'🌡️'},
+{id:'timer',n:'Timer Mundur',d:'Hitung mundur',c:'Tools',tag:'FREE',e:'⏳'},
+{id:'hari',n:'Cek Hari Lahir',d:'Lu lahir hari apa?',c:'Tools',tag:'FREE',e:'📅'},
+{id:'shio',n:'Cek Shio',d:'Shio lu apa?',c:'Fun',tag:'FREE',e:'🐉'},
+{id:'preset',n:'Cari Preset AM',d:'Preset Alight Motion',c:'Maker',tag:'FREE',e:'🔗'},
+{id:'lobby',n:'Fake Lobby',d:'Lobby FF / ML palsu - Fun',c:'Fun',tag:'FREE',e:'🎮'},
+{id:'crypto',n:'Crypto Scanner',d:'Cek harga crypto',c:'Tools',tag:'FREE',e:'📈'},
+{id:'virus',n:'Virus Scan',d:'Cek link aman / ga',c:'Tools',tag:'FREE',e:'🛡️'},
 ];
-const home = document.getElementById('home');
-function renderTools(list){
- home.innerHTML = list.map(t=>`<div class="card" onclick="openTool('${t.id}')"><b>${t.judul}</b><span>${t.desc}</span><br><small>SIAP</small></div>`).join('');
+let cat='All';
+let tampil=12;
+const cats=['All','Downloader','Maker','Tools','Visual','AI','Music','Game','Simulasi','Fun'];
+document.getElementById('cats').innerHTML=cats.map(c=>`<button class="${c==='All'?'on':''}" onclick="setCat('${c}',this)">${c}</button>`).join('');
+function setCat(c,el){cat=c;document.querySelectorAll('.cats button').forEach(b=>b.classList.remove('on'));el.classList.add('on');resetTampil()}
+function resetTampil(){tampil=12;render()}
+function tampilLagi(){tampil+=12;render();window.scrollTo({top:document.body.scrollHeight-400,behavior:'smooth'})}
+function getFiltered(){const q=(document.getElementById('cari').value||'').toLowerCase();return TOOLS.filter(t=>(cat==='All'||t.c===cat)&&(t.n.toLowerCase().includes(q)||t.d.toLowerCase().includes(q)))}
+function render(){
+  const list=getFiltered();
+  const show=list.slice(0,tampil);
+  document.getElementById('grid').innerHTML=show.map(t=>`<div class="tool" onclick="buka('${t.id}')"><span class="badge ${t.tag==='FREE'?'free':''}">${t.tag}</span><div style="font-size:22px">${t.id==='logo'?'<img src="logo.png" class="toolLogo">':t.e}</div><b>${t.n}</b><small>${t.d}</small><span class="siap">SIAP</span></div>`).join('');
+  document.getElementById('loadInfo').textContent=Math.min(tampil,list.length)+'/'+list.length;
+  document.getElementById('catalogInfo').textContent='reactor catalog '+list.length;
+  const btn=document.getElementById('loadMoreBtn');
+  if(tampil>=list.length){btn.style.display='none'}else{btn.style.display='flex';btn.querySelector('span').textContent='+ Tampilkan 12 tool lagi'}
 }
-renderTools(tools);
-function filterTools(q){ renderTools(tools.filter(t=> (t.judul+t.desc).toLowerCase().includes(q.toLowerCase()))); }
-
-// ===== FIX 1: SCROLL - INI KUNCINYA =====
-function openTool(id){
-  document.querySelectorAll('.tool-page').forEach(el=>el.style.display='none');
-  home.style.display='none';
-  const el = document.getElementById('tool-'+id);
-  el.style.display='block';
-  // Langsung scroll ke atas, ga perlu scroll manual lagi
-  window.scrollTo({top:0, behavior:'smooth'});
-  document.documentElement.scrollTop=0; document.body.scrollTop=0;
-  el.scrollIntoView({behavior:'smooth', block:'start'});
-}
-function backHome(){
-  document.querySelectorAll('.tool-page').forEach(el=>el.style.display='none');
-  home.style.display='grid';
-  window.scrollTo({top:0, behavior:'smooth'});
-}
-
-// ===== FIX 2: AUDIO GA PATAH-PATAH + VIDEO PROSES =====
-const { createFFmpeg, fetchFile } = FFmpeg;
-const ffmpeg = createFFmpeg({ log:true });
-async function prosesVideo(mode){
-  const status = document.getElementById(mode==='hd'?'statusHd':'statusCompress');
-  if(status) status.innerText='Lagi proses... jangan close tab ya co';
-  try{
-    if(!ffmpeg.isLoaded()) await ffmpeg.load();
-    const fileInput = document.getElementById(mode==='hd'?'fHd':'fCompress') || document.querySelector('input[type=file]');
-    const file = fileInput.files[0]; if(!file) return alert('Pilih file dulu co');
-    ffmpeg.FS('writeFile','input.mp4', await fetchFile(file));
-    let args = ['-i','input.mp4'];
-    if(mode==='compress') args.push('-vcodec','libx264','-crf','28','-preset','veryfast');
-    if(mode==='hd') args.push('-vf','scale=1920:1080');
-    if(mode==='suara') args.push('-af','volume='+document.getElementById('vol').value);
-    if(mode==='potong') args.push('-t','10');
-    if(mode==='fps') args.push('-vf','fps=60');
-    // KUNCI AUDIO GA PATAH: aresample + async
-    args.push('-af','aresample=44100:async=1','-c:v','libx264','-c:a','aac','-b:a','192k','output.mp4');
-    await ffmpeg.run(...args);
-    const data = ffmpeg.FS('readFile','output.mp4');
-    const url = URL.createObjectURL(new Blob([data.buffer],{type:'video/mp4'}));
-    const a=document.createElement('a'); a.href=url; a.download='acidets-output.mp4'; a.click();
-    if(status) status.innerText='Beres! Video ke-download ✅';
-  }catch(e){ alert('Error: '+e.message); }
-}
-
-// ===== FIX 3: AI PINTER - NYAMBUNG KE GROQ =====
-async function tanyaAI(){
-  const input=document.getElementById('inputAI'); const out=document.getElementById('outputAI');
-  const q=input.value.trim(); if(!q) return;
-  out.innerText='Acidets AI lagi mikir...';
-  try{
-    const res=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:q})});
-    const data=await res.json(); out.innerText='Acidets AI: '+data.reply;
-  }catch(e){ out.innerText='Gagal nyambung ke AI. Cek GROQ_API_KEY di Vercel lu co.'; }
-}
-
-// ===== FIX 4: SPOTIFY CARI LAGU (GANTI NOKIA) =====
-async function cariLagu(keyword){
-  if(!keyword) return alert('Ketik judul lagu dulu co');
-  const box=document.getElementById('hasilLagu'); box.innerHTML='Lagi nyari...';
-  const res=await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(keyword)}&media=music&limit=10&country=ID`);
-  const data=await res.json();
-  box.innerHTML=data.results.map(l=>`
-    <div class="lagu-card"><img src="${l.artworkUrl100}"><div><b>${l.trackName}</b><br><small>${l.artistName}</small><br><audio controls src="${l.previewUrl}" style="width:160px"></audio></div><a href="${l.trackViewUrl}" target="_blank" style="color:#00d5ff">▶ 【entity-Spotify¦canonical_name=Spotify】</a></div>
-  `).join('') || 'Ga ketemu co, coba kata kunci lain';
-}
-
-// ===== TOOL KECIL LAINNYA =====
-const quotes=["Tetap jalan walau pelan, yang penting ga berhenti.","Fokus sama proses, hasil ngikut.","Jangan takut mulai dari nol."];
-function buatQR(){ const t=document.getElementById('qrText').value; document.getElementById('qrOut').innerHTML=`<img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(t)}">`; }
-const morseMap={a:'.-',b:'-...',c:'-.-.',d:'-..',e:'.',f:'..-.',g:'--.',h:'....',i:'..',j:'.---',k:'-.-',l:'.-..',m:'--',n:'-.',o:'---',p:'.--.',q:'--.-',r:'.-.',s:'...',t:'-',u:'..-',v:'...-',w:'.--',x:'-..-',y:'-.--',z:'--..',' ':'/'};
-function toMorse(t){ return t.toLowerCase().split('').map(c=>morseMap[c]||c).join(' '); }
-function buatTextAnimate(){ const t=document.getElementById('inputText').value||'ACIDETS'; const o=document.getElementById('outputText'); o.innerText=t; o.style.animation='none'; void o.offsetWidth; o.style.animation='textPop .6s ease'; }
-function logoAnimate(file){ if(!file) return; const img=document.getElementById('previewLogo'); img.src=URL.createObjectURL(file); img.style.animation='none'; void img.offsetWidth; img.style.animation='goyang 1s infinite'; }
+function tutup(){document.getElementById('panel').style.display='none'}
+function buka(id){const t=TOOLS.find(x=>x.id===id);document.getElementById('pTitle').textContent=t.n;document.getElementById('panel').style.display='block';const B=document.getElementById('pBody');
+if(id==='ai'){B.innerHTML=`<div class="card">Halo, gua Acidets AI buatan fayyllz.</div><textarea id="aiIn" placeholder="Tanya apa aja..."></textarea><button class="btn" onclick="tanyaAI()">TANYA AI ✦</button><div class="card" id="aiOut">Siap jawab...</div>`}
+else if(['caption','ide','bio','nick','gombal','bayi'].includes(id)){const p={caption:'Bikinin 3 caption Instagram gaya gaul',ide:'Kasih 5 ide konten TikTok viral',bio:'Bikinin 3 bio Instagram aesthetic',nick:'Bikinin 5 nickname game keren',gombal:'Bikinin 3 gombalan lucu buat crush',bayi:'Kasih 5 nama bayi aesthetic + arti'};B.innerHTML=`<input id="aiToolIn" placeholder="Tema nya apa?"><button class="btn" onclick="tanyaAITool('${p[id]}')">BIKIN SEKARANG ✨</button><div class="card" id="aiToolOut">Hasilnya muncul di sini...</div>`}
+else if(id===' 【entity-spotify¦canonical_name=spotify】'){B.innerHTML=`<input id="laguQ" placeholder="Cari lagu, contoh: Bernadya"><button class="btn" onclick="cariLagu()">CARI LAGU 🎵</button><div id="laguHasil"></div><iframe src="https://open.spotify.com/embed/playlist/37i9dQZF1DX4WYpdgoIcn6" height="152" style="width:100%;border:none;border-radius:12px"></iframe>`}
+else if(id==='qr'){B.innerHTML=`<input id="qrT" placeholder="Teks / link"><button class="btn" onclick="buatQR()">BUAT QR</button><div id="qrHasil" style="text-align:center"></div>`}
+else if(id==='pass'){B.innerHTML=`<input type="number" id="passLen" value="16"><button class="btn" onclick="buatPass()">BUAT PASSWORD</button><div class="card" id="passOut">...</div>`}
+else if(id==='quote'){B.innerHTML=`<button class="btn" onclick="buatQuote()">KASIH QUOTE 🔥</button><div class="card" id="quoteOut">...</div><button class="btn" onclick="tanyaAIQuote()">MINTA KE AI JUGA</button>`}
+else if(id==='morse'){B.innerHTML=`<textarea id="morseIn" placeholder="Ketik teks"></textarea><button class="btn" onclick="keMorse()">TEKS → MORSE</button><div class="card" id="morseOut">...</div>`}
+else if(id==='sertifikat'){B.innerHTML=`<input id="sertNama" placeholder="Nama lu"><input id="sertUntuk" placeholder="Untuk apa?"><button class="btn" onclick="buatSertifikat()">BUAT SERTIFIKAT</button><canvas id="sertCanvas" width="600" height="400"></canvas><br><button class="btn" onclick="dlCanvas('sertCanvas','sertifikat.png')">DOWNLOAD PNG</button>`}
+else if(id==='ovo'){B.innerHTML=`<div class="card">⚠️ SIMULASI BUAT KONTEN, ADA WATERMARK SIMULASI.</div><input id="ovoNama" placeholder="Nama"><input id="ovoSaldo" placeholder="Saldo, contoh: 500000"><button class="btn" onclick="buatOvo()">BUAT SIMULASI SALDO</button><canvas id="ovoCanvas" width="400" height="300"></canvas>`}
+else if(id==='text2d'){B.innerHTML=`<input id="txt2d" placeholder="Tulis teks" value="ACIDETS"><select id="anim2d"><option value="bounce">Bounce</option><option value="glow">Glow Neon</option><option value="shake">Shake</option><option value="wave">Wave</option></select><button class="btn" onclick="preview2d()">PREVIEW</button><div id="preview2d" class="big">ACIDETS</div>`}
+else if(id==='logo'){B.innerHTML=`<div style="text-align:center"><img src="logo.png" id="logoImg" style="width:180px;border-radius:18px"></div><input type="file" id="logoFile" accept="image/*"><select id="logoAnim"><option value="spin">Muter</option><option value="pulse">Pulse</option><option value="float">Melayang</option><option value="glow">Glow Neon</option></select><button class="btn" onclick="previewLogo()">ANIMASIIN LOGO 🔥</button>`}
+else if(id==='hdfoto'){B.innerHTML=`<input type="file" id="hdFile" accept="image/*"><button class="btn" onclick="hdFoto()">HD-in FOTO</button><canvas id="hdCanvas"></canvas><br><button class="btn" onclick="dlCanvas('hdCanvas','hd-foto.png')">DOWNLOAD</button>`}
+else if(id==='compress'){B.innerHTML=`<input type="file" id="compFile" accept="video/*"><select id="compQ"><option value="0.5">Kecil - 50%</option><option value="0.7">Sedang - 70%</option></select><button class="btn" onclick="compressVideo()">COMPRESS VIDEO</button><div id="compOut" class="card">Pilih video dulu.</div>`}
+else if(id==='downloader'){B.innerHTML=`<input id="dlLink" placeholder="Paste link TikTok / IG / YT"><button class="btn" onclick="dlSocial()">CEK LINK</button><div class="card" id="dlOut">TikTok tanpa watermark pake TikWM.</div>`}
+else if(id==='removebg'){B.innerHTML=`<input type="file" id="bgFile" accept="image/*"><button class="btn" onclick="removeBg()">HAPUS BACKGROUND PUTIH</button><canvas id="bgCanvas"></canvas><br><button class="btn" onclick="dlCanvas('bgCanvas','no-bg.png')">DOWNLOAD PNG</button>`}
+else if(id==='suara'){B.innerHTML=`<input type="file" id="suaraFile" accept="audio/*,video/*"><input type="range" id="volRange" min="0" max="200" value="100"><button class="btn" onclick="playSuara()">PLAY + ATUR VOLUME</button><audio id="suaraAudio" controls style="width:100%"></audio>`}
+else if(id==='potong'){B.innerHTML=`<input type="file" id="potongFile" accept="video/*"><input type="number" id="potongDetik" value="10"><button class="btn" onclick="potongVideo()">POTONG</button><video id="potongVideo" controls style="width:100%"></video>`}
+else if(id==='fps'){B.innerHTML=`<input type="file" id="fpsFile" accept="video/*"><select id="fpsVal"><option>30</option><option>60</option><option>120</option></select><button class="btn" onclick="naikFPS()">NAIKIN FPS</button><video id="fpsVideo" controls style="width:100%"></video>`}
+else if(id==='hdvideo'){B.innerHTML=`<input type="file" id="hdvFile" accept="video/*"><button class="btn" onclick="hdVideo()">HD-in VIDEO</button><video id="hdvVideo" controls style="width:100%"></video>`}
+else if(id==='kalkulator'){B.innerHTML=`<input id="kalIn" placeholder="Contoh: 12*8+5" style="font-size:20px;text-align:center"><button class="btn" onclick="hitungKal()">HITUNG</button><div class="card big" id="kalOut">0</div>`}
+else if(id==='umur'){B.innerHTML=`<input type="date" id="tglLahir"><button class="btn" onclick="hitungUmur()">HITUNG UMUR GUA</button><div class="card" id="umurOut">...</div>`}
+else if(id==='bmi'){B.innerHTML=`<input type="number" id="bmiBB" placeholder="Berat badan (kg)"><input type="number" id="bmiTB" placeholder="Tinggi (cm)"><button class="btn" onclick="hitungBMI()">HITUNG BMI</button><div class="card" id="bmiOut">...</div>`}
+else if(id==='kata'){B.innerHTML=`<textarea id="kataIn" placeholder="Paste teks lu di sini"></textarea><button class="btn" onclick="hitungKata()">HITUNG</button><div class="card" id="kataOut">...</div>`}
+else if(id==='balik'){B.innerHTML=`<textarea id="balikIn" placeholder="Ketik teks"></textarea><button class="btn" onclick="balikTeks()">BALIK TEKS</button><div class="card" id="balikOut">...</div>`}
+else if(id==='huruf'){B.innerHTML=`<textarea id="hurufIn" placeholder="Ketik teks"></textarea><button class="btn" onclick="hurufBesar()">JADI BESAR SEMUA</button><button class="btn" onclick="hurufKecil()">JADI KECIL SEMUA</button><div class="card" id="hurufOut">...</div>`}
+else if(id==='dadu'){B.innerHTML=`<button class="btn" onclick="kocokDadu()">KOCOK DADU 🎲</button><div class="big" id="daduOut">🎲</div>`}
+else if(id==='koin'){B.innerHTML=`<button class="btn" onclick="lemparKoin()">LEMPAR KOIN 🪙</button><div class="big" id="koinOut">🪙</div>`}
+else if(id==='warna'){B.innerHTML=`<button class="btn" onclick="warnaRandom()">ACAK WARNA 🎨</button><div id="warnaBox" style="height:120px;border-radius:14px;background:#06b6d4"></div><div class="card" id="warnaOut">#06B6D4</div>`}
+else if(id==='stopwatch'){B.innerHTML=`<div class="big" id="swOut">00:00</div><button class="btn" onclick="swStart()">START</button><button class="btn" onclick="swStop()">STOP</button><button class="btn" onclick="swReset()">RESET</button>`}
+else if(id==='catatan'){B.innerHTML=`<textarea id="catatIn" placeholder="Tulis catatan lu..."></textarea><button class="btn" onclick="simpanCatat()">SIMPAN</button><div class="card" id="catatOut">Belum ada catatan</div>`}
+else if(id==='angka'){B.innerHTML=`<button class="btn" onclick="acakAngka()">ACAK ANGKA 1-100</button><div class="big" id="angkaOut">?</div>`}
+else if(id==='jamdunia'){B.innerHTML=`<div class="card" id="jamDuniaOut">Lagi ngeload...</div><button class="btn" onclick="jamDunia()">REFRESH</button>`}
+else if(id==='khodam'){B.innerHTML=`<div class="card">Buat fun / hiburan aja, jangan dibawa serius ya co 😂</div><input id="khodamNama" placeholder="Nama lu"><button class="btn" onclick="cekKhodam()">CEK KHODAM GUA 👻</button><div class="card big" id="khodamOut" style="font-size:20px">...</div>`}
+else if(id==='tebak'){B.innerHTML=`<button class="btn" onclick="tebakAcak()">KASIH TEBAK-TEBAKAN 🤔</button><div class="card" id="tebakOut">...</div><button class="btn" onclick="tebakJawab()">LIAT JAWABAN</button><div class="card" id="tebakJawabOut">...</div>`}
+else if(id==='tod'){B.innerHTML=`<button class="btn" onclick="todAcak()">TRUTH OR DARE 😈</button><div class="card big" id="todOut" style="font-size:18px">...</div>`}
+else if(id==='jokes'){B.innerHTML=`<button class="btn" onclick="jokesAcak()">KASIH JOKES RECEH 😂</button><div class="card" id="jokesOut">...</div>`}
+else if(id==='pantun'){B.innerHTML=`<button class="btn" onclick="pantunAcak()">KASIH PANTUN 🎤</button><div class="card" id="pantunOut">...</div>`}
+else if(id==='zodiak'){B.innerHTML=`<input type="date" id="zodiakTgl"><button class="btn" onclick="cekZodiak()">CEK ZODIAK GUA ♈</button><div class="card" id="zodiakOut">...</div>`}
+else if(id==='jodoh'){B.innerHTML=`<input id="jodoh1" placeholder="Nama lu"><input id="jodoh2" placeholder="Nama dia"><button class="btn" onclick="cekJodoh()">CEK JODOH 💘</button><div class="card big" id="jodohOut" style="font-size:20px">...</div>`}
+else if(id==='makanan'){B.innerHTML=`<button class="btn" onclick="makananAcak()">MAKAN APA YA? 🍜</button><div class="card big" id="makananOut" style="font-size:20px">...</div>`}
+else if(id==='film'){B.innerHTML=`<button class="btn" onclick="filmAcak()">NONTON APA YA? 🎬</button><div class="card big" id="filmOut" style="font-size:18px">...</div>`}
+else if(id==='suhu'){B.innerHTML=`<input type="number" id="suhuIn" placeholder="Contoh: 30" value="30"><button class="btn" onclick="konversiSuhu()">KONVERSI</button><div class="card" id="suhuOut">...</div>`}
+else if(id==='timer'){B.innerHTML=`<input type="number" id="timerDetik" value="60" placeholder="Detik"><button class="btn" onclick="mulaiTimer()">MULAI TIMER ⏳</button><div class="big" id="timerOut">60</div>`}
+else if(id==='hari'){B.innerHTML=`<input type="date" id="hariTgl"><button class="btn" onclick="cekHari()">CEK HARI LAHIR 📅</button><div class="card" id="hariOut">...</div>`}
+else if(id==='shio'){B.innerHTML=`<input type="number" id="shioTahun" placeholder="Tahun lahir, contoh: 2008"><button class="btn" onclick="cekShio()">CEK SHIO GUA 🐉</button><div class="card big" id="shioOut" style="font-size:20px">...</div>`}
+else if(id==='preset'){B.innerHTML=`<div class="card">Preset Alight Motion viral - pilih gaya lu:</div><button class="btn" onclick="presetAcak('jedag-jedug')">PRESET JEDAG-JEDUG</button><button class="btn" onclick="presetAcak('smooth')">PRESET SMOOTH</button><button class="btn" onclick="presetAcak('velocity')">PRESET VELOCITY</button><div class="card" id="presetOut">Pencet salah satu...</div>`}
+else if(id==='lobby'){B.innerHTML=`<input id="lobbyNama" placeholder="Nama lu"><input id="lobbyRoom" placeholder="Nama Room"><button class="btn" onclick="buatLobby()">BUAT FAKE LOBBY 🎮</button><canvas id="lobbyCanvas" width="400" height="250"></canvas><br><button class="btn" onclick="dlCanvas('lobbyCanvas','fake-lobby.png')">DOWNLOAD</button><p style="font-size:11px;opacity:.7">Buat konten / prank doang, ada tulisan SIMULASI.</p>`}
+else if(id==='crypto'){B.innerHTML=`<button class="btn" onclick="cekCrypto()">CEK HARGA CRYPTO 📈</button><div class="card" id="cryptoOut">...</div>`}
+else if(id==='virus'){B.innerHTML=`<input id="virusLink" placeholder="Paste link yang mau dicek"><button class="btn" onclick="cekVirus()">CEK LINK AMAN / GA 🛡️</button><div class="card" id="virusOut">...</div>`}
+else{B.innerHTML=`<div class="card">Tool ini udah kebuka co!</div>`}
+window.scrollTo(0,0)}
+async function tanyaAI(){const v=document.getElementById('aiIn').value.trim();if(!v)return;document.getElementById('aiOut').textContent='Acidets lagi mikir...';try{const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:v})});const d=await r.json();document.getElementById('aiOut').textContent=d.reply}catch(e){document.getElementById('aiOut').textContent='Error, cek GROQ_API_KEY'}}
+async function tanyaAITool(p){const v=document.getElementById('aiToolIn').value||'keren';document.getElementById('aiToolOut').textContent='Lagi dibikinin...';try{const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:p+' tema '+v})});const d=await r.json();document.getElementById('aiToolOut').textContent=d.reply}catch(e){document.getElementById('aiToolOut').textContent='Error AI'}}
+async function tanyaAIQuote(){document.getElementById('quoteOut').textContent='Minta ke AI...';try{const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:'Kasih 1 quote galau gaul buat TikTok'})});const d=await r.json();document.getElementById('quoteOut').textContent=d.reply}catch(e){document.getElementById('quoteOut').textContent='Error AI'}}
+async function cariLagu(){const q=document.getElementById('laguQ').value.trim();if(!q)return;const box=document.getElementById('laguHasil');box.innerHTML='Nyari...';try{const r=await fetch('https://itunes.apple.com/search?term='+encodeURIComponent(q)+'&media=music&limit=8&country=ID');const d=await r.json();box.innerHTML=d.results.map(s=>`<div class="song"><img src="${s.artworkUrl100}"><div style="flex:1"><b>${s.trackName}</b><br><small>${s.artistName}</small><audio controls src="${s.previewUrl}"></audio></div></div>`).join('')}catch(e){box.innerHTML='Error'}}
+function buatQR(){const t=document.getElementById('qrT').value||'acidets';document.getElementById('qrHasil').innerHTML=`<img src="https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=${encodeURIComponent(t)}"><br><br><a href="https://api.qrserver.com/v1/create-qr-code/?size=500x500&data=${encodeURIComponent(t)}" download style="color:#06b6d4">Download QR</a>`}
+function buatPass(){const len=+document.getElementById('passLen').value||16;const chars='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!@#$%';let p='';for(let i=0;i<len;i++)p+=chars[Math.floor(Math.random()*chars.length)];document.getElementById('passOut').textContent=p}
+function buatQuote(){const q=['Jangan takut gagal, takutlah ga pernah mulai. 🔥','Healing terbaik itu cuan, bukan galau.','Lu ga telat, lu lagi proses.','Kalo capek, istirahat. Bukan berhenti.','Versi lu yang sekarang, udah bikin versi lama lu bangga.'];document.getElementById('quoteOut').textContent=q[Math.floor(Math.random()*q.length)]}
+function keMorse(){const map={a:'.-',b:'-...',c:'-.-.',d:'-..',e:'.',f:'..-.',g:'--.',h:'....',i:'..',j:'.---',k:'-.-',l:'.-..',m:'--',n:'-.',o:'---',p:'.--.',q:'--.-',r:'.-.',s:'...',t:'-',u:'..-',v:'...-',w:'.--',x:'-..-',y:'-.--',z:'--..',' ':' / '};const t=document.getElementById('morseIn').value.toLowerCase();document.getElementById('morseOut').textContent=t.split('').map(ch=>map[ch]||ch).join(' ')}
+function buatSertifikat(){const c=document.getElementById('sertCanvas'),x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,600,400);x.strokeStyle='#ff2d55';x.lineWidth=10;x.strokeRect(10,10,580,380);x.fillStyle='#000';x.textAlign='center';x.font='bold 28px Arial';x.fillText('SERTIFIKAT',300,80);x.font='16px Arial';x.fillText('Diberikan kepada',300,140);x.font='bold 32px Arial';x.fillText(document.getElementById('sertNama').value||'NAMA LU',300,190);x.font='16px Arial';x.fillText(document.getElementById('sertUntuk').value||'Atas pencapaian luar biasa',300,240);x.fillText('Tools Acidets • fayyllz • 2026',300,320)}
+function buatOvo(){const c=document.getElementById('ovoCanvas'),x=c.getContext('2d');x.fillStyle='#4c2a85';x.fillRect(0,0,400,300);x.fillStyle='#fff';x.font='bold 22px Arial';x.fillText('SIMULASI - BUKAN ASLI',20,40);x.fillText(document.getElementById('ovoNama').value||'Nama',20,100);x.font='bold 28px Arial';x.fillText('Rp '+(+document.getElementById('ovoSaldo').value||0).toLocaleString('id-ID'),20,150);x.font='12px Arial';x.fillText('SIMULASI BUAT KONTEN - Tools Acidets',20,270)}
+function preview2d(){const t=document.getElementById('txt2d').value||'ACIDETS';const a=document.getElementById('anim2d').value;const el=document.getElementById('preview2d');el.textContent=t;el.style.animation='none';void el.offsetWidth;el.style.animation=a==='bounce'?'bounce 1s infinite':a==='glow'?'glow 1s infinite alternate':a==='shake'?'shake .5s infinite':'wave 1s infinite';const s=document.createElement('style');s.textContent='@keyframes bounce{50%{transform:translateY(-15px)}}@keyframes glow{from{text-shadow:0 0 5px #ff2d55}to{text-shadow:0 0 25px #ff2d55,0 0 40px #a855f7}}@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}@keyframes wave{50%{transform:rotate(-3deg) scale(1.05)}}';document.head.appendChild(s)}
+function previewLogo(){const img=document.getElementById('logoImg');const f=document.getElementById('logoFile').files[0];if(f){img.src=URL.createObjectURL(f)}const a=document.getElementById('logoAnim').value;img.style.animation='none';void img.offsetWidth;if(a==='spin')img.style.animation='spin 2s linear infinite';else if(a==='pulse')img.style.animation='pulse 1s infinite';else if(a==='float')img.style.animation='float 2s infinite';else img.style.animation='glowLogo 1s infinite alternate';const s=document.createElement('style');s.textContent='@keyframes spin{to{transform:rotate(360deg)}}@keyframes pulse{50%{transform:scale(1.15)}}@keyframes float{50%{transform:translateY(-12px)}}@keyframes glowLogo{from{box-shadow:0 0 5px #06b6d4}to{box-shadow:0 0 30px #06b6d4,0 0 50px #a855f7}}';document.head.appendChild(s)}
+function hdFoto(){const f=document.getElementById('hdFile').files[0];if(!f)return alert('Pilih foto');const img=new Image();img.onload=()=>{const c=document.getElementById('hdCanvas');c.width=img.width*2;c.height=img.height*2;const x=c.getContext('2d');x.imageSmoothingEnabled=true;x.filter='contrast(1.15) brightness(1.05) saturate(1.2)';x.drawImage(img,0,0,c.width,c.height)};img.src=URL.createObjectURL(f)}
+function dlCanvas(id,name){const c=document.getElementById(id);const a=document.createElement('a');a.download=name;a.href=c.toDataURL('image/png');a.click()}
+async function compressVideo(){alert('Pilih video, hasil compress bakal ke-download.');const f=document.getElementById('compFile').files[0];if(!f)return;document.getElementById('compOut').textContent='Lagi compress...';const v=document.createElement('video');v.src=URL.createObjectURL(f);v.muted=true;await v.play();const canvas=document.createElement('canvas');const q=+document.getElementById('compQ').value;canvas.width=v.videoWidth*q;canvas.height=v.videoHeight*q;const stream=canvas.captureStream(30);const rec=new MediaRecorder(stream,{mimeType:'video/webm;codecs=vp9',videoBitsPerSecond:1500000});const chunks=[];rec.ondataavailable=e=>chunks.push(e.data);rec.onstop=()=>{const blob=new Blob(chunks,{type:'video/webm'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='compress-acidets.webm';a.click();document.getElementById('compOut').textContent='Beres! Ke-download.'};rec.start();const x=canvas.getContext('2d');const draw=()=>{if(v.ended){rec.stop();return}x.drawImage(v,0,0,canvas.width,canvas.height);requestAnimationFrame(draw)};draw()}
+async function dlSocial(){const link=document.getElementById('dlLink').value;if(!link)return alert('Paste link dulu');const out=document.getElementById('dlOut');out.textContent='Lagi cek...';if(link.includes('tiktok')){try{const r=await fetch('https://www.tikwm.com/api/?url='+encodeURIComponent(link));const d=await r.json();out.innerHTML=`Ketemu! <br>Judul: ${d.data.title}<br><a href="${d.data.play}" target="_blank" style="color:#06b6d4">Download Tanpa Watermark</a>`}catch(e){out.textContent='Gagal, coba link TikTok lain'}}else{out.innerHTML=`Buat IG/YT, pencet link aslinya. <br><a href="${link}" target="_blank" style="color:#06b6d4">Buka Link</a>`}}
+function removeBg(){const f=document.getElementById('bgFile').files[0];if(!f)return alert('Pilih foto');const img=new Image();img.onload=()=>{const c=document.getElementById('bgCanvas');c.width=img.width;c.height=img.height;const x=c.getContext('2d');x.drawImage(img,0,0);const d=x.getImageData(0,0,c.width,c.height);for(let i=0;i<d.data.length;i+=4){if(d.data[i]>200&&d.data[i+1]>200&&d.data[i+2]>200)d.data[i+3]=0}x.putImageData(d,0,0)};img.src=URL.createObjectURL(f)}
+function playSuara(){const f=document.getElementById('suaraFile').files[0];if(!f)return alert('Pilih audio/video');const a=document.getElementById('suaraAudio');a.src=URL.createObjectURL(f);a.volume=document.getElementById('volRange').value/100;a.play()}
+function potongVideo(){const f=document.getElementById('potongFile').files[0];if(!f)return alert('Pilih video');const v=document.getElementById('potongVideo');v.src=URL.createObjectURL(f);v.currentTime=0;v.play();const detik=+document.getElementById('potongDetik').value||10;setTimeout(()=>v.pause(),detik*1000);alert('Video bakal ke-pause di '+detik+' detik.')}
+function naikFPS(){const f=document.getElementById('fpsFile').files[0];if(!f)return alert('Pilih video');const v=document.getElementById('fpsVideo');v.src=URL.createObjectURL(f);v.playbackRate=0.8;v.play();alert('FPS '+document.getElementById('fpsVal').value+' dipilih.')}
+function hdVideo(){const f=document.getElementById('hdvFile').files[0];if(!f)return alert('Pilih video');const v=document.getElementById('hdvVideo');v.src=URL.createObjectURL(f);v.style.filter='contrast(1.2) brightness(1.1) saturate(1.3)';v.play()}
+function hitungKal(){try{document.getElementById('kalOut').textContent=eval(document.getElementById('kalIn').value)}catch(e){document.getElementById('kalOut').textContent='Error'}}
+function hitungUmur(){const d=new Date(document.getElementById('tglLahir').value);if(!d)return;const now=new Date();let umur=now.getFullYear()-d.getFullYear();const hari=Math.floor((now-d)/(1000*60*60*24));document.getElementById('umurOut').textContent='Umur lu '+umur+' tahun, udah hidup '+hari+' hari co!';}
+function hitungBMI(){const bb=+document.getElementById('bmiBB').value;const tb=+document.getElementById('bmiTB').value/100;const bmi=(bb/(tb*tb)).toFixed(1);document.getElementById('bmiOut').textContent='BMI lu '+bmi+' - '+(bmi<18.5?'Kurus, makan yang banyak':bmi<25?'Ideal, pertahanin':bmi<30?'Lumayan gemuk':'Obesitas, mulai diet co');}
+function hitungKata(){const t=document.getElementById('kataIn').value;document.getElementById('kataOut').textContent='Kata: '+(t.trim()?t.trim().split(/\s+/).length:0)+' | Huruf: '+t.length+' | Tanpa spasi: '+t.replace(/\s/g,'').length}
+function balikTeks(){const t=document.getElementById('balikIn').value;document.getElementById('balikOut').textContent=t.split('').reverse().join('')}
+function hurufBesar(){document.getElementById('hurufOut').textContent=document.getElementById('hurufIn').value.toUpperCase()}
+function hurufKecil(){document.getElementById('hurufOut').textContent=document.getElementById('hurufIn').value.toLowerCase()}
+function kocokDadu(){const d=['⚀','⚁','⚂','⚃','⚄','⚅'];document.getElementById('daduOut').textContent=d[Math.floor(Math.random()*6)]}
+function lemparKoin(){document.getElementById('koinOut').textContent=Math.random()>0.5?'KEPALA 👑':'EKOR 🦅'}
+function warnaRandom(){const c='#'+Math.floor(Math.random()*16777215).toString(16).padStart(6,'0');document.getElementById('warnaBox').style.background=c;document.getElementById('warnaOut').textContent=c.toUpperCase()}
+let swTimer=null,swDetik=0;function swStart(){if(swTimer)return;swTimer=setInterval(()=>{swDetik++;document.getElementById('swOut').textContent=String(Math.floor(swDetik/60)).padStart(2,'0')+':'+String(swDetik%60).padStart(2,'0')},1000)}function swStop(){clearInterval(swTimer);swTimer=null}function swReset(){swStop();swDetik=0;document.getElementById('swOut').textContent='00:00'}
+function simpanCatat(){const v=document.getElementById('catatIn').value;localStorage.setItem('catatan_acidets',v);document.getElementById('catatOut').textContent=v||'Belum ada catatan';alert('Kesimpen!')}
+function acakAngka(){document.getElementById('angkaOut').textContent=Math.floor(Math.random()*100)+1}
+function jamDunia(){const now=new Date();const fmt=(tz)=>now.toLocaleTimeString('id-ID',{timeZone:tz,hour:'2-digit',minute:'2-digit',second:'2-digit'});document.getElementById('jamDuniaOut').textContent='Jakarta: '+fmt('Asia/Jakarta')+'\nTokyo: '+fmt('Asia/Tokyo')+'\nLondon: '+fmt('Europe/London')+'\nNew York: '+fmt('America/New_York');}
+function cekKhodam(){const n=document.getElementById('khodamNama').value||'Lu';const k=['Macan Putih','Naga Biru','Kuntilanak Cantik','Tuyul Sugeh','Jin Botol','Dewa Angin','Ratu Air','Kucing Oren','Elang Hitam','Buaya Darat'];document.getElementById('khodamOut').textContent=n+' - Khodam lu: '+k[Math.floor(Math.random()*k.length)]+' 👻';}
+let tebakSekarang=null;function tebakAcak(){const list=[{q:'Benda apa yang makin dipotong makin panjang?',a:'Jalan'},{q:'Apa yang selalu naik tapi ga pernah turun?',a:'Umur'},{q:'Kalo gajah jadi ayam, ayam jadi apa?',a:'Ayam tetep ayam, gajahnya yang halu'},{q:'Kenapa komputer ga bisa lapar?',a:'Karena udah ada RAMen'}];tebakSekarang=list[Math.floor(Math.random()*list.length)];document.getElementById('tebakOut').textContent=tebakSekarang.q;document.getElementById('tebakJawabOut').textContent='...';}
+function tebakJawab(){if(tebakSekarang)document.getElementById('tebakJawabOut').textContent='Jawaban: '+tebakSekarang.a}
+function todAcak(){const list=['TRUTH: Siapa crush lu sekarang?','DARE: Kirim chat "kangen" ke kontak pertama di WA','TRUTH: Pernah stalking mantan?','DARE: Foto muka jelek, jadiin PP 1 jam','TRUTH: Hal paling memalukan lu apa?','DARE: Telepon crush lu sekarang'];document.getElementById('todOut').textContent=list[Math.floor(Math.random()*list.length)]}
+function jokesAcak(){const list=['Kenapa ayam nyebrang jalan? Karena dia mau ke seberang, sesimpel itu.','Apa bedanya lu sama wifi? Wifi bisa nyambung, lu susah dihubungin.','Kenapa matematika sedih? Karena punya banyak masalah.','Kalo kentang jadi artis, namanya siapa? Kentang-tik.'];document.getElementById('jokesOut').textContent=list[Math.floor(Math.random()*list.length)]}
+function pantunAcak(){const list=['Jalan-jalan ke kota Paris, cakep! / Jangan lupa beli pepaya, cakep! / Lu manis kayak gula aren, masa iya gua ga sayang?','Ke pasar beli ikan lele, cakep! / Ikan lele dimasak santen, cakep! / Kalo lu masih jomblo, sini gua temenin.'];document.getElementById('pantunOut').textContent=list[Math.floor(Math.random()*list.length)]}
+function cekZodiak(){const d=new Date(document.getElementById('zodiakTgl').value);if(!d)return;const m=d.getMonth()+1,day=d.getDate();let z='';if((m==3&&day>=21)||(m==4&&day<=19))z='Aries ♈ - Pemberani, keras kepala';else if((m==4&&day>=20)||(m==5&&day<=20))z='Taurus ♉ - Setia, suka makan';else if((m==5&&day>=21)||(m==6&&day<=20))z='Gemini ♊ - Ga bisa diem, seru';else if((m==6&&day>=21)||(m==7&&day<=22))z='Cancer ♋ - Baperan, penyayang';else if((m==7&&day>=23)||(m==8&&day<=22))z='Leo ♌ - Suka jadi pusat perhatian';else if((m==8&&day>=23)||(m==9&&day<=22))z='Virgo ♍ - Perfeksionis';else if((m==9&&day>=23)||(m==10&&day<=22))z='Libra ♎ - Ganteng / cantik, galau milih';else if((m==10&&day>=23)||(m==11&&day<=21))z='Scorpio ♏ - Misterius, cemburuan';else if((m==11&&day>=22)||(m==12&&day<=21))z='Sagitarius ♐ - Petualang, jujur';else if((m==12&&day>=22)||(m==1&&day<=19))z='Capricorn ♑ - Ambisius, kerja keras';else if((m==1&&day>=20)||(m==2&&day<=18))z='Aquarius ♒ - Unik, cuek';else z='Pisces ♓ - Halu, romantis';document.getElementById('zodiakOut').textContent=z}
+function cekJodoh(){const a=document.getElementById('jodoh1').value||'Lu';const b=document.getElementById('jodoh2').value||'Dia';const persen=Math.floor(Math.random()*41)+60;document.getElementById('jodohOut').textContent=a+' ❤️ '+b+'\nKecocokan: '+persen+'%\n'+(persen>85?'JODOH BANGET, NIKAH GIH!':persen>70?'Cocok, gas PDKT!':'Lumayan, perjuangin dikit lagi');}
+function makananAcak(){const list=['Seblak','Nasi Padang','Mie Gacoan','Ayam Geprek','Soto Ayam','Bakso','Dimsum','Kebab','Nasi Goreng','Sate'];document.getElementById('makananOut').textContent='Makan '+list[Math.floor(Math.random()*list.length)]+' aja co! 🍜';}
+function filmAcak(){const list=['Dilan 1990','KKN di Desa Penari','【entity-Avengers: Endgame¦canonical_name=Avengers: Endgame】','【entity-Spider-Man: No Way Home¦canonical_name=Spider-Man: No Way Home】','Pengabdi Setan','Laskar Pelangi','【entity-Jumanji¦canonical_name=Jumanji】','【entity-The Batman¦canonical_name=The Batman】'];document.getElementById('filmOut').textContent='Nonton '+list[Math.floor(Math.random()*list.length)]+' 🎬';}
+function konversiSuhu(){const c=+document.getElementById('suhuIn').value;document.getElementById('suhuOut').textContent=c+'°C = '+(c*9/5+32).toFixed(1)+'°F = '+(c+273.15).toFixed(1)+'K';}
+let timerInterval=null;function mulaiTimer(){let s=+document.getElementById('timerDetik').value||60;clearInterval(timerInterval);timerInterval=setInterval(()=>{document.getElementById('timerOut').textContent=s;if(s<=0){clearInterval(timerInterval);alert('WAKTU HABIS! ⏳')}s--},1000)}
+function cekHari(){const d=new Date(document.getElementById('hariTgl').value);if(!d)return;const hari=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];document.getElementById('hariOut').textContent='Lu lahir hari '+hari[d.getDay()]+' co!';}
+function cekShio(){const t=+document.getElementById('shioTahun').value;if(!t)return;const shio=['Monyet','Ayam','Anjing','Babi','Tikus','Kerbau','Macan','Kelinci','Naga','Ular','Kuda','Kambing'];document.getElementById('shioOut').textContent='Tahun '+t+' = Shio '+shio[t%12]+' 🐉';}
+function presetAcak(jenis){document.getElementById('presetOut').textContent='Preset '+jenis+' - Setting: Shake 15, Blur 2, Velocity 2x, CC: Cold Blue. Copy setting ini ke Alight Motion lu!';}
+function buatLobby(){const c=document.getElementById('lobbyCanvas'),x=c.getContext('2d');x.fillStyle='#111';x.fillRect(0,0,400,250);x.fillStyle='#fff';x.font='bold 20px Arial';x.textAlign='center';x.fillText('SIMULASI - FAKE LOBBY',200,40);x.fillText(document.getElementById('lobbyNama').value||'NAMA LU',200,120);x.font='14px Arial';x.fillText('Room: '+(document.getElementById('lobbyRoom').value||'ACIDETS'),200,160);x.fillText('Tools Acidets - Buat Konten',200,210)}
+async function cekCrypto(){document.getElementById('cryptoOut').textContent='Lagi cek...';try{const r=await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,solana&vs_currencies=usd');const d=await r.json();document.getElementById('cryptoOut').textContent='BTC: $'+d.bitcoin.usd+'\nETH: $'+d.ethereum.usd+'\nSOL: $'+d.solana.usd;}catch(e){document.getElementById('cryptoOut').textContent='Error, coba lagi nanti'}}
+function cekVirus(){const l=document.getElementById('virusLink').value||'';const bahaya=l.includes('free')||l.includes('gift')||l.includes('claim')||l.includes('.tk')||l.includes('.xyz');document.getElementById('virusOut').textContent=bahaya?'⚠️ HATI-HATI! Link ini mencurigakan, jangan klik sembarangan!':'✅ Keliatannya aman, tapi tetep hati-hati, jangan masukin password sembarangan.'}
+jamDunia();
+render();
 </script>
-</body></html>
+</body>
+</html>
