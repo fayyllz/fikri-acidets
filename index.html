@@ -3,89 +3,127 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>fikri_acidets - Acidets AI</title>
+<title>fikri_acidets</title>
 <style>
-  *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
-  body{color:#fff;overflow:hidden;height:100vh}
-  video.bg{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
-  .overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:-1}
-  .wrap{height:100vh;display:flex;flex-direction:column;align-items:center;padding:20px;max-width:600px;margin:0 auto}
-  .logo{font-size:32px;font-weight:900;margin:15px 0 5px;text-align:center}
-  .logo span{color:#ff2d55}
-  .sub{opacity:.8;font-size:13px;margin-bottom:15px;text-align:center}
-  .chat{flex:1;width:100%;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:10px 5px}
-  .msg{max-width:85%;padding:12px 15px;border-radius:18px;font-size:14px;line-height:1.5;white-space:pre-wrap}
-  .bot{background:rgba(255,255,255,.15);backdrop-filter:blur(10px);align-self:flex-start;border-bottom-left-radius:4px}
-  .user{background:#ff2d55;align-self:flex-end;border-bottom-right-radius:4px}
-  .input-box{width:100%;display:flex;gap:10px;background:rgba(255,255,255,.12);backdrop-filter:blur(10px);padding:10px;border-radius:30px;margin-top:10px}
-  .input-box input{flex:1;background:transparent;border:none;outline:none;color:#fff;font-size:15px;padding:5px 10px}
-  .input-box input::placeholder{color:rgba(255,255,255,.6)}
-  .input-box button{background:#ff2d55;color:#fff;border:none;padding:10px 20px;border-radius:20px;font-weight:700;cursor:pointer}
-  .input-box button:disabled{opacity:.5}
-  .hint{font-size:11px;opacity:.6;margin-top:8px;text-align:center}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+body{color:#fff;padding-bottom:80px}
+video.bg{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:-1}
+.wrap{max-width:520px;margin:0 auto;padding:20px 16px}
+.logo{font-size:30px;font-weight:900;text-align:center}
+.logo span{color:#ff2d55}
+.sub{text-align:center;opacity:.8;font-size:12px;margin:5px 0 15px}
+.page{display:none}.page.active{display:block}
+.card{background:rgba(255,255,255,.13);backdrop-filter:blur(12px);border-radius:20px;padding:16px;margin-bottom:12px}
+.card h3{font-size:15px;margin-bottom:10px}
+.link{display:flex;gap:12px;background:rgba(255,255,255,.12);padding:13px;border-radius:14px;color:#fff;text-decoration:none;font-weight:700;font-size:14px;margin-bottom:9px}
+.btn{width:100%;background:#ff2d55;color:#fff;border:none;padding:12px;border-radius:14px;font-weight:800;cursor:pointer;margin-top:8px}
+.btn2{background:#1DB954;color:#000}
+input,textarea,select{width:100%;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.2);color:#fff;padding:12px;border-radius:12px;outline:none;font-size:14px;margin-bottom:8px}
+input::placeholder,textarea::placeholder{color:rgba(255,255,255,.6)}
+.chat{max-height:320px;overflow-y:auto;display:flex;flex-direction:column;gap:9px;margin-bottom:10px}
+.msg{max-width:88%;padding:11px 13px;border-radius:16px;font-size:13px;line-height:1.5;white-space:pre-wrap}
+.bot{background:rgba(255,255,255,.18);align-self:flex-start}
+.user{background:#ff2d55;align-self:flex-end}
+.row{display:flex;gap:8px}.row input{flex:1}
+.song{display:flex;gap:10px;align-items:center;background:rgba(0,0,0,.3);padding:10px;border-radius:12px;margin-bottom:8px;text-align:left}
+.song img{width:55px;height:55px;border-radius:10px;object-fit:cover}
+.song b{font-size:13px;display:block}.song small{opacity:.7;font-size:11px}
+.song audio{width:100%;height:30px;margin-top:5px}
+.song div{flex:1}
+.nav{position:fixed;bottom:0;left:0;right:0;background:rgba(0,0,0,.85);backdrop-filter:blur(10px);display:flex;justify-content:space-around;padding:10px 0 16px;z-index:10}
+.nav button{background:none;border:none;color:#aaa;font-size:12px;cursor:pointer}
+.nav button.active{color:#ff2d55;font-weight:900}
+.out{white-space:pre-wrap;font-size:13px;line-height:1.6;background:rgba(0,0,0,.3);padding:12px;border-radius:12px;min-height:60px;text-align:left}
 </style>
 </head>
 <body>
-
 <video class="bg" src="bg.mp4" autoplay muted loop playsinline></video>
 <div class="overlay"></div>
-
 <div class="wrap">
-  <div class="logo">fikri_<span>acidets</span> 🌪️</div>
-  <div class="sub">Acidets AI - Tanya apa aja co, gas!</div>
+<div class="logo">fikri_<span>acidets</span> 🌪️</div>
+<div class="sub">Beranda | AI | Tools | Spotify - Semua udah kebuka!</div>
 
-  <div class="chat" id="chat">
-    <div class="msg bot">Halo co! 👋 Gua Acidets AI. Mau bikin caption? Cari lagu? Atau mau curhat? Tanya aja sini, gua jawab!</div>
-  </div>
+<!-- BERANDA -->
+<div id="p-beranda" class="page active">
+<div class="card"><h3>👋 Halo co!</h3><p style="font-size:13px;opacity:.85;line-height:1.6">Selamat datang di web gua. Pilih menu di bawah. AI udah pinter, Tools udah kebuka semua, Spotify bisa nyari lagu beneran!</p></div>
+<div class="card"><h3>🔗 Social Gue</h3>
+<a class="link" href="https://instagram.com/fikri_acidets" target="_blank">📸 Instagram - @fikri_acidets</a>
+<a class="link" href="https://tiktok.com/@fikri_acidets" target="_blank">🎬 TikTok - @fikri_acidets</a>
+<a class="link" href="https://youtube.com/@fikri_acidets" target="_blank">▶️ YouTube - @fikri_acidets</a>
+</div>
+<div class="card"><h3>🔥 Paling Sering Dipake</h3>
+<button class="btn" onclick="go('ai')">💬 Buka Menu AI</button>
+<button class="btn btn2" onclick="go('spotify')">🎵 Cari Lagu di Spotify</button>
+</div>
+</div>
 
-  <div class="input-box">
-    <input id="input" type="text" placeholder="Tanya Acidets AI..." autocomplete="off">
-    <button id="sendBtn" onclick="kirim()">Kirim</button>
-  </div>
-  <div class="hint">Coba tanya: "lagu enak buat tidur" / "bikinin caption galau"</div>
+<!-- AI -->
+<div id="p-ai" class="page">
+<div class="card"><h3>🤖 Acidets AI - Menu AI</h3>
+<div class="chat" id="chat"><div class="msg bot">Halo co! Gua Acidets AI. Tanya apa aja, gua jawab pake otak Groq, bukan jawaban template lagi!</div></div>
+<div class="row"><input id="aiInput" placeholder="Tanya apa aja..."><button class="btn" style="width:auto;margin:0;padding:12px 18px" onclick="kirimAI()">Kirim</button></div>
+</div>
+<div class="card"><h3>⚡ Coba Cepet</h3>
+<button class="btn" onclick="cepat('bikinin caption galau buat story')">Caption Galau</button>
+<button class="btn" onclick="cepat('kasih 5 ide konten tiktok hari ini')">Ide Konten</button>
+<button class="btn" onclick="cepat('rekomendasi lagu enak buat tidur')">Lagu Buat Tidur</button>
+</div>
+</div>
+
+<!-- TOOLS -->
+<div id="p-tools" class="page">
+<div class="card"><h3>✍️ Tools 1: Bikin Caption</h3>
+<input id="capTema" placeholder="Tema caption, contoh: galau, healing, flexing">
+<select id="capGaya"><option value="gaul lucu">Gaya: Gaul Lucu</option><option value="galau sedih">Gaya: Galau Sedih</option><option value="sombong flexing">Gaya: Flexing</option></select>
+<button class="btn" onclick="toolCaption()">Bikin Caption</button>
+<div class="out" id="capOut">Hasil caption muncul di sini...</div></div>
+
+<div class="card"><h3>💡 Tools 2: Ide Konten</h3>
+<input id="ideNiche" placeholder="Niche lu, contoh: musik, game, daily life">
+<button class="btn" onclick="toolIde()">Kasih Ide Konten</button>
+<div class="out" id="ideOut">Hasil ide muncul di sini...</div></div>
+
+<div class="card"><h3>🎵 Tools 3: Rekomendasi Lagu (via AI)</h3>
+<input id="laguMood" placeholder="Mood lu, contoh: galau, semangat, tidur">
+<button class="btn" onclick="toolLagu()">Kasih Rekomendasi</button>
+<div class="out" id="laguOut">Rekomendasi muncul di sini...</div></div>
+</div>
+
+<!-- SPOTIFY CARI LAGU - GANTI NOKIA MESSAGE -->
+<div id="p-spotify" class="page">
+<div class="card"><h3>🎵 Spotify - Cari Lagu (Ganti Nokia Message)</h3>
+<p style="font-size:12px;opacity:.8;margin-bottom:10px">Ketik judul lagu / penyanyi, bisa denger preview nya langsung!</p>
+<div class="row"><input id="cariLagu" placeholder="Cari lagu, contoh: 【entity-Bernadya¦canonical_name=Bernadya】"><button class="btn" style="width:auto;margin:0" onclick="cariLagu()">Cari</button></div>
+<div id="hasilLagu"></div>
+</div>
+<div class="card"><h3>🔥 Playlist Gue</h3>
+<iframe src="https://open.spotify.com/embed/playlist/37i9dQZF1DX4WYpdgoIcn6" height="152" style="width:100%;border:none;border-radius:12px" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+</div>
+</div>
+
+</div>
+
+<div class="nav">
+<button class="active" onclick="go('beranda')" id="n-beranda">🏠<br>Beranda</button>
+<button onclick="go('ai')" id="n-ai">🤖<br>AI</button>
+<button onclick="go('tools')" id="n-tools">🛠️<br>Tools</button>
+<button onclick="go('【entity-spotify¦canonical_name=Spotify】')" id="n-【entity-spotify¦canonical_name=Spotify】">🎵<br>【entity-Spotify¦canonical_name=Spotify】</button>
 </div>
 
 <script>
-const chat = document.getElementById('chat');
-const input = document.getElementById('input');
-const btn = document.getElementById('sendBtn');
-
-function tambahPesan(teks, siapa){
-  const div = document.createElement('div');
-  div.className = 'msg ' + siapa;
-  div.textContent = teks;
-  chat.appendChild(div);
-  chat.scrollTop = chat.scrollHeight;
-  return div;
-}
-
-async function kirim(){
-  const pesan = input.value.trim();
-  if(!pesan) return;
-  tambahPesan(pesan, 'user');
-  input.value = '';
-  btn.disabled = true;
-  btn.textContent = '...';
-
-  const loading = tambahPesan('Acidets lagi mikir... 🤔', 'bot');
-
-  try{
-    const res = await fetch('/api/chat', {
-      method: 'POST',
-      headers: {'Content-Type':'application/json'},
-      body: JSON.stringify({ message: pesan })
-    });
-    const data = await res.json();
-    loading.textContent = data.reply || 'Waduh error co, coba lagi ya.';
-  }catch(e){
-    loading.textContent = 'Waduh error co, cek koneksi lu, coba lagi ya.';
-  }
-  btn.disabled = false;
-  btn.textContent = 'Kirim';
-  chat.scrollTop = chat.scrollHeight;
-}
-
-input.addEventListener('keydown', e => { if(e.key === 'Enter') kirim(); });
+function go(n){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('p-'+n).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));document.getElementById('n-'+n).classList.add('active');window.scrollTo(0,0)}
+const chat=document.getElementById('chat');
+function tambah(t,s){const d=document.createElement('div');d.className='msg '+s;d.textContent=t;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d}
+async function tanyaAI(pesan){const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:pesan})});const d=await r.json();return d.reply||'Error co, coba lagi'}
+async function kirimAI(){const inp=document.getElementById('aiInput');const p=inp.value.trim();if(!p)return;tambah(p,'user');inp.value='';const l=tambah('Acidets lagi mikir... 🤔','bot');try{l.textContent=await tanyaAI(p)}catch(e){l.textContent='Error co, coba lagi'}}
+function cepat(p){go('ai');document.getElementById('aiInput').value=p;kirimAI()}
+document.getElementById('aiInput').addEventListener('keydown',e=>{if(e.key==='Enter')kirimAI()});
+async function toolCaption(){const t=document.getElementById('capTema').value||'daily life';const g=document.getElementById('capGaya').value;document.getElementById('capOut').textContent='Lagi dibikinin...';try{document.getElementById('capOut').textContent=await tanyaAI('Bikinin 3 caption Instagram tema '+t+' gaya '+g+', pake emoji, singkat dan gaul')}catch(e){document.getElementById('capOut').textContent='Error co'}}
+async function toolIde(){const n=document.getElementById('ideNiche').value||'daily life';document.getElementById('ideOut').textContent='Lagi mikirin ide...';try{document.getElementById('ideOut').textContent=await tanyaAI('Kasih 5 ide konten TikTok niche '+n+', yang gampang viral, pake judul + konsep singkat')}catch(e){document.getElementById('ideOut').textContent='Error co'}}
+async function toolLagu(){const m=document.getElementById('laguMood').value||'santai';document.getElementById('laguOut').textContent='Lagi nyari lagu...';try{document.getElementById('laguOut').textContent=await tanyaAI('Rekomendasi 7 lagu Indonesia + luar buat mood '+m+', kasih judul + penyanyi + kenapa enak')}catch(e){document.getElementById('laguOut').textContent='Error co'}}
+async function cariLagu(){const q=document.getElementById('cariLagu').value.trim();if(!q)return;const box=document.getElementById('hasilLagu');box.innerHTML='Lagi nyari...';try{const r=await fetch('https://itunes.apple.com/search?term='+encodeURIComponent(q)+'&media=music&limit=8&country=ID');const d=await r.json();if(!d.results.length){box.innerHTML='Ga ketemu co, coba kata lain';return}box.innerHTML=d.results.map(s=>`<div class="song"><img src="${s.artworkUrl100}"><div><b>${s.trackName}</b><small>${s.artistName} - ${s.collectionName||''}</small><audio controls src="${s.previewUrl}"></audio></div></div>`).join('')}catch(e){box.innerHTML='Error, cek koneksi'}}
+document.getElementById('cariLagu').addEventListener('keydown',e=>{if(e.key==='Enter')cariLagu()});
 </script>
 </body>
 </html>
