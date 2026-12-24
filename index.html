@@ -1,158 +1,91 @@
 <!DOCTYPE html>
-<html lang="id"><head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tools Acidets - by fayyilz</title>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>fikri_acidets - Acidets AI</title>
 <style>
-*{box-sizing:border-box;font-family:system-ui} body{background:#0a0a12;color:#fff;margin:0;padding:12px}
-header{text-align:center} .grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
-.card{background:#1a1a2e;border:1px solid #333;padding:12px;border-radius:14px;cursor:pointer;text-align:center}
-.card:hover{border-color:#00d5ff} .card b{display:block}
-.tool-page{display:none;background:#151525;padding:16px;border-radius:16px;margin-top:12px}
-input,textarea,select{width:100%;padding:12px;border-radius:10px;border:1px solid #444;background:#0a0a12;color:#fff;margin:8px 0}
-button{width:100%;padding:14px;border:none;border-radius:12px;background:linear-gradient(90deg,#a855f7,#00d5ff);color:#fff;font-weight:800;cursor:pointer;margin:6px 0}
-.btn-back{background:#333} .lagu-card{display:flex;gap:10px;align-items:center;background:#222;padding:10px;border-radius:12px;margin:8px 0}
-.lagu-card img{width:55px;border-radius:10px}
-@keyframes goyang{0%{transform:rotate(-3deg) scale(1)}50%{transform:rotate(3deg) scale(1.1)}100%{transform:rotate(-3deg) scale(1)}}
-@keyframes textPop{0%{transform:scale(.5);opacity:0}100%{transform:scale(1);opacity:1}}
-#outputText{font-size:42px;font-weight:900;text-align:center}
-#previewLogo{max-width:100%;border-radius:14px}
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+  body{color:#fff;overflow:hidden;height:100vh}
+  video.bg{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+  .overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:-1}
+  .wrap{height:100vh;display:flex;flex-direction:column;align-items:center;padding:20px;max-width:600px;margin:0 auto}
+  .logo{font-size:32px;font-weight:900;margin:15px 0 5px;text-align:center}
+  .logo span{color:#ff2d55}
+  .sub{opacity:.8;font-size:13px;margin-bottom:15px;text-align:center}
+  .chat{flex:1;width:100%;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:10px 5px}
+  .msg{max-width:85%;padding:12px 15px;border-radius:18px;font-size:14px;line-height:1.5;white-space:pre-wrap}
+  .bot{background:rgba(255,255,255,.15);backdrop-filter:blur(10px);align-self:flex-start;border-bottom-left-radius:4px}
+  .user{background:#ff2d55;align-self:flex-end;border-bottom-right-radius:4px}
+  .input-box{width:100%;display:flex;gap:10px;background:rgba(255,255,255,.12);backdrop-filter:blur(10px);padding:10px;border-radius:30px;margin-top:10px}
+  .input-box input{flex:1;background:transparent;border:none;outline:none;color:#fff;font-size:15px;padding:5px 10px}
+  .input-box input::placeholder{color:rgba(255,255,255,.6)}
+  .input-box button{background:#ff2d55;color:#fff;border:none;padding:10px 20px;border-radius:20px;font-weight:700;cursor:pointer}
+  .input-box button:disabled{opacity:.5}
+  .hint{font-size:11px;opacity:.6;margin-top:8px;text-align:center}
 </style>
-</head><body>
+</head>
+<body>
 
-<header><h1>🔥 Tools Acidets</h1><p>Developer fayyilz</p>
-<input id="search" placeholder="Cari tools... contoh: compress, qr, hd" oninput="filterTools(this.value)">
-</header>
+<video class="bg" src="bg.mp4" autoplay muted loop playsinline></video>
+<div class="overlay"></div>
 
-<div id="home" class="grid"></div>
+<div class="wrap">
+  <div class="logo">fikri_<span>acidets</span> 🌪️</div>
+  <div class="sub">Acidets AI - Tanya apa aja co, gas!</div>
 
-<!-- ============ SEMUA TOOL ============ -->
-<div id="tool-compress" class="tool-page"><h2>COMPRESS VIDEO</h2><input type="file" id="fCompress" accept="video/*"><button onclick="prosesVideo('compress')">PROSES SEKARANG</button><p id="statusCompress"></p><button class="btn-back" onclick="backHome()">← KEMBALI</button></div>
+  <div class="chat" id="chat">
+    <div class="msg bot">Halo co! 👋 Gua Acidets AI. Mau bikin caption? Cari lagu? Atau mau curhat? Tanya aja sini, gua jawab!</div>
+  </div>
 
-<div id="tool-hdvideo" class="tool-page"><h2>HD VIDEO 1080p-4K</h2><input type="file" id="fHd" accept="video/*"><button onclick="prosesVideo('hd')">PROSES SEKARANG</button><p id="statusHd"></p><button class="btn-back" onclick="backHome()">← KEMBALI</button></div>
+  <div class="input-box">
+    <input id="input" type="text" placeholder="Tanya Acidets AI..." autocomplete="off">
+    <button id="sendBtn" onclick="kirim()">Kirim</button>
+  </div>
+  <div class="hint">Coba tanya: "lagu enak buat tidur" / "bikinin caption galau"</div>
+</div>
 
-<div id="tool-hdfoto" class="tool-page"><h2>HD FOTO</h2><input type="file" accept="image/*"><button onclick="alert('Upload ke Remove BG / HD Foto API lu')">PROSES</button><button class="btn-back" onclick="backHome()">← KEMBALI</button></div>
-
-<div id="tool-suara" class="tool-page"><h2>SUARA 100% / 0% / Mute</h2><input type="file" accept="video/*"><select id="vol"><option value="1">100%</option><option value="0">0% / Mute</option><option value="1.5">150%</option></select><button onclick="prosesVideo('suara')">PROSES</button><button class="btn-back" onclick="backHome()">← KEMBALI</button></div>
-
-<div id="tool-potong" class="tool-page"><h2>POTONG VIDEO 10 DETIK</h2><input type="file" accept="video/*"><button onclick="prosesVideo('potong')">PROSES</button><button class="btn-back" onclick="backHome()">← KEMBALI</button></div>
-
-<div id="tool-fps" class="tool-page"><h2>NAIKIN FPS 15-120</h2><input type="file" accept="video/*"><button onclick="prosesVideo('fps')">PROSES</button><button class="btn-back" onclick="backHome()">← KEMBALI</button></div>
-
-<div id="tool-qr" class="tool-page"><h2>QR GENERATOR</h2><input id="qrText" placeholder="Teks / Link"><button onclick="buatQR()">BUAT QR</button><div id="qrOut"></div><button class="btn-back" onclick="backHome()">← KEMBALI</button></div>
-
-<div id="tool-password" class="tool-page"><h2>PASSWORD GENERATOR</h2><button onclick="document.getElementById('pwOut').innerText = Math.random().toString(36).slice(2,12)+'!@#'+Math.floor(Math.random()*99)">GENERATE</button><h3 id="pwOut"></h3><button class="btn-back" onclick="backHome()">← KEMBALI</button></div>
-
-<div id="tool-quote" class="tool-page"><h2>QUOTE GENERATOR</h2><button onclick="document.getElementById('quoteOut').innerText = quotes[Math.floor(Math.random()*quotes.length)]">GENERATE QUOTE</button><p id="quoteOut"></p><button class="btn-back" onclick="backHome()">← KEMBALI</button></div>
-
-<div id="tool-morse" class="tool-page"><h2>MORSE CODE</h2><input id="morseIn" placeholder="Ketik teks"><button onclick="document.getElementById('morseOut').innerText = toMorse(document.getElementById('morseIn').value)">UBAH</button><p id="morseOut"></p><button class="btn-back" onclick="backHome()">← KEMBALI</button></div>
-
-<div id="tool-sertifikat" class="tool-page"><h2>SERTIFIKAT CUSTOM</h2><input id="namaSertif" placeholder="Nama lu"><button onclick="document.getElementById('sertifOut').innerHTML = '<h2>SERTIFIKAT</h2><p>Diberikan kepada '+document.getElementById('namaSertif').value+'</p>'">BUAT</button><div id="sertifOut"></div><button class="btn-back" onclick="backHome()">← KEMBALI</button></div>
-
-<div id="tool-downloader" class="tool-page"><h2>SOCIAL DOWNLOADER</h2><input placeholder="Paste link TikTok / 【entity-IG¦canonical_name=IG】"><button onclick="alert('Paste link, nanti redirect ke downloader API')">DOWNLOAD</button><button class="btn-back" onclick="backHome()">← KEMBALI</button></div>
-
-<div id="tool-removebg" class="tool-page"><h2>REMOVE BACKGROUND</h2><input type="file" accept="image/*"><button onclick="alert('Sambungin ke remove.bg API gratis')">HAPUS BG</button><button class="btn-back" onclick="backHome()">← KEMBALI</button></div>
-
-<div id="tool-textanimate" class="tool-page"><h2>2D TEXT ANIMATE</h2><input id="inputText" placeholder="Ketik teks..."><button onclick="buatTextAnimate()">ANIMASIKAN</button><div id="outputText">ACIDETS</div><button class="btn-back" onclick="backHome()">← KEMBALI</button></div>
-
-<div id="tool-logo" class="tool-page"><h2>LOGO ANIMATE</h2><input type="file" accept="image/*" onchange="logoAnimate(this.files[0])"><img id="previewLogo"><p>Logo lu bakal goyang otomatis</p><button class="btn-back" onclick="backHome()">← KEMBALI</button></div>
-
-<!-- NOKIA DIHAPUS, GANTI SPOTIFY -->
-<div id="tool-spotify" class="tool-page"><h2>🎵 CARI LAGU 【entity-SPOTIFY¦canonical_name=Spotify】</h2><input id="inputLagu" placeholder="Cari lagu... contoh: 【entity-Bernadya¦canonical_name=Bernadya】"><button onclick="cariLagu(document.getElementById('inputLagu').value)">CARI LAGU</button><div id="hasilLagu"></div><button class="btn-back" onclick="backHome()">← KEMBALI</button></div>
-
-<div id="tool-ai" class="tool-page"><h2>🤖 Acidets AI - Personal AI</h2><p>Halo, gua Acidets AI buatan fayyilz. Mau bikin caption, ide konten, atau nanya tools?</p><textarea id="inputAI" placeholder="Tanya apa aja..."></textarea><button onclick="tanyaAI()">TANYA AI ✨</button><div id="outputAI" style="background:#000;padding:12px;border-radius:12px;margin-top:10px;white-space:pre-wrap">Siap jawab...</div><button class="btn-back" onclick="backHome()">← KEMBALI</button></div>
-
-<script src="https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.10/dist/umd/ffmpeg.min.js"></script>
 <script>
-const tools = [
- {id:'compress',judul:'COMPRESS VIDEO',desc:'Kecilin Video'}, {id:'hdvideo',judul:'HD VIDEO',desc:'1080p - 4K'},
- {id:'hdfoto',judul:'HD FOTO',desc:'1:1 / 9:16 / Custom'}, {id:'suara',judul:'SUARA',desc:'100% / 0% / Mute'},
- {id:'potong',judul:'POTONG VIDEO',desc:'10 Detik'}, {id:'fps',judul:'NAIKIN FPS',desc:'15-120 FPS'},
- {id:'qr',judul:'QR Generator',desc:'Teks / Link jadi QR'}, {id:'password',judul:'Password Generator',desc:'Password kuat'},
- {id:'quote',judul:'Quote Generator',desc:'Quote TikTok / 【entity-IG¦canonical_name=IG】'}, {id:'morse',judul:'Morse Code',desc:'Teks ke Morse'},
- {id:'sertifikat',judul:'Sertifikat Custom',desc:'Bikin sertifikat'}, {id:'downloader',judul:'Social Downloader',desc:'TikTok / 【entity-IG¦canonical_name=IG】'},
- {id:'removebg',judul:'Remove Background',desc:'Hapus BG Foto'}, {id:'textanimate',judul:'2D Text Animate',desc:'Text FX / Animasi'},
- {id:'logo',judul:'Logo Animate',desc:'Logo gerak'}, {id:'spotify',judul:'🎵 Cari Lagu Spotify',desc:'Cari lagu + preview'},
- {id:'ai',judul:'Acidets AI',desc:'Personal AI - Tanya apa aja'},
-];
-const home = document.getElementById('home');
-function renderTools(list){
- home.innerHTML = list.map(t=>`<div class="card" onclick="openTool('${t.id}')"><b>${t.judul}</b><span>${t.desc}</span><br><small>SIAP</small></div>`).join('');
-}
-renderTools(tools);
-function filterTools(q){ renderTools(tools.filter(t=> (t.judul+t.desc).toLowerCase().includes(q.toLowerCase()))); }
+const chat = document.getElementById('chat');
+const input = document.getElementById('input');
+const btn = document.getElementById('sendBtn');
 
-// ===== FIX 1: SCROLL - INI KUNCINYA =====
-function openTool(id){
-  document.querySelectorAll('.tool-page').forEach(el=>el.style.display='none');
-  home.style.display='none';
-  const el = document.getElementById('tool-'+id);
-  el.style.display='block';
-  // Langsung scroll ke atas, ga perlu scroll manual lagi
-  window.scrollTo({top:0, behavior:'smooth'});
-  document.documentElement.scrollTop=0; document.body.scrollTop=0;
-  el.scrollIntoView({behavior:'smooth', block:'start'});
-}
-function backHome(){
-  document.querySelectorAll('.tool-page').forEach(el=>el.style.display='none');
-  home.style.display='grid';
-  window.scrollTo({top:0, behavior:'smooth'});
+function tambahPesan(teks, siapa){
+  const div = document.createElement('div');
+  div.className = 'msg ' + siapa;
+  div.textContent = teks;
+  chat.appendChild(div);
+  chat.scrollTop = chat.scrollHeight;
+  return div;
 }
 
-// ===== FIX 2: AUDIO GA PATAH-PATAH + VIDEO PROSES =====
-const { createFFmpeg, fetchFile } = FFmpeg;
-const ffmpeg = createFFmpeg({ log:true });
-async function prosesVideo(mode){
-  const status = document.getElementById(mode==='hd'?'statusHd':'statusCompress');
-  if(status) status.innerText='Lagi proses... jangan close tab ya co';
+async function kirim(){
+  const pesan = input.value.trim();
+  if(!pesan) return;
+  tambahPesan(pesan, 'user');
+  input.value = '';
+  btn.disabled = true;
+  btn.textContent = '...';
+
+  const loading = tambahPesan('Acidets lagi mikir... 🤔', 'bot');
+
   try{
-    if(!ffmpeg.isLoaded()) await ffmpeg.load();
-    const fileInput = document.getElementById(mode==='hd'?'fHd':'fCompress') || document.querySelector('input[type=file]');
-    const file = fileInput.files[0]; if(!file) return alert('Pilih file dulu co');
-    ffmpeg.FS('writeFile','input.mp4', await fetchFile(file));
-    let args = ['-i','input.mp4'];
-    if(mode==='compress') args.push('-vcodec','libx264','-crf','28','-preset','veryfast');
-    if(mode==='hd') args.push('-vf','scale=1920:1080');
-    if(mode==='suara') args.push('-af','volume='+document.getElementById('vol').value);
-    if(mode==='potong') args.push('-t','10');
-    if(mode==='fps') args.push('-vf','fps=60');
-    // KUNCI AUDIO GA PATAH: aresample + async
-    args.push('-af','aresample=44100:async=1','-c:v','libx264','-c:a','aac','-b:a','192k','output.mp4');
-    await ffmpeg.run(...args);
-    const data = ffmpeg.FS('readFile','output.mp4');
-    const url = URL.createObjectURL(new Blob([data.buffer],{type:'video/mp4'}));
-    const a=document.createElement('a'); a.href=url; a.download='acidets-output.mp4'; a.click();
-    if(status) status.innerText='Beres! Video ke-download ✅';
-  }catch(e){ alert('Error: '+e.message); }
+    const res = await fetch('/api/chat', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({ message: pesan })
+    });
+    const data = await res.json();
+    loading.textContent = data.reply || 'Waduh error co, coba lagi ya.';
+  }catch(e){
+    loading.textContent = 'Waduh error co, cek koneksi lu, coba lagi ya.';
+  }
+  btn.disabled = false;
+  btn.textContent = 'Kirim';
+  chat.scrollTop = chat.scrollHeight;
 }
 
-// ===== FIX 3: AI PINTER - NYAMBUNG KE GROQ =====
-async function tanyaAI(){
-  const input=document.getElementById('inputAI'); const out=document.getElementById('outputAI');
-  const q=input.value.trim(); if(!q) return;
-  out.innerText='Acidets AI lagi mikir...';
-  try{
-    const res=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:q})});
-    const data=await res.json(); out.innerText='Acidets AI: '+data.reply;
-  }catch(e){ out.innerText='Gagal nyambung ke AI. Cek GROQ_API_KEY di Vercel lu co.'; }
-}
-
-// ===== FIX 4: SPOTIFY CARI LAGU (GANTI NOKIA) =====
-async function cariLagu(keyword){
-  if(!keyword) return alert('Ketik judul lagu dulu co');
-  const box=document.getElementById('hasilLagu'); box.innerHTML='Lagi nyari...';
-  const res=await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(keyword)}&media=music&limit=10&country=ID`);
-  const data=await res.json();
-  box.innerHTML=data.results.map(l=>`
-    <div class="lagu-card"><img src="${l.artworkUrl100}"><div><b>${l.trackName}</b><br><small>${l.artistName}</small><br><audio controls src="${l.previewUrl}" style="width:160px"></audio></div><a href="${l.trackViewUrl}" target="_blank" style="color:#00d5ff">▶ 【entity-Spotify¦canonical_name=Spotify】</a></div>
-  `).join('') || 'Ga ketemu co, coba kata kunci lain';
-}
-
-// ===== TOOL KECIL LAINNYA =====
-const quotes=["Tetap jalan walau pelan, yang penting ga berhenti.","Fokus sama proses, hasil ngikut.","Jangan takut mulai dari nol."];
-function buatQR(){ const t=document.getElementById('qrText').value; document.getElementById('qrOut').innerHTML=`<img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(t)}">`; }
-const morseMap={a:'.-',b:'-...',c:'-.-.',d:'-..',e:'.',f:'..-.',g:'--.',h:'....',i:'..',j:'.---',k:'-.-',l:'.-..',m:'--',n:'-.',o:'---',p:'.--.',q:'--.-',r:'.-.',s:'...',t:'-',u:'..-',v:'...-',w:'.--',x:'-..-',y:'-.--',z:'--..',' ':'/'};
-function toMorse(t){ return t.toLowerCase().split('').map(c=>morseMap[c]||c).join(' '); }
-function buatTextAnimate(){ const t=document.getElementById('inputText').value||'ACIDETS'; const o=document.getElementById('outputText'); o.innerText=t; o.style.animation='none'; void o.offsetWidth; o.style.animation='textPop .6s ease'; }
-function logoAnimate(file){ if(!file) return; const img=document.getElementById('previewLogo'); img.src=URL.createObjectURL(file); img.style.animation='none'; void img.offsetWidth; img.style.animation='goyang 1s infinite'; }
+input.addEventListener('keydown', e => { if(e.key === 'Enter') kirim(); });
 </script>
-</body></html>
+</body>
+</html>
